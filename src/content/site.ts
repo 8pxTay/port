@@ -1,18 +1,17 @@
-// All site copy lives here. Anything marked PLACEHOLDER is a guess and
-// needs Tay's real content before the site goes live.
+// All site copy lives here. Content comes from tayhjordie.com.
+// Anything marked GUESS was not on the old site and needs Tay to confirm.
 
 export const site = {
-  name: "Tay", // PLACEHOLDER: full name?
-  role: "Product & UI designer",
-  location: "Copenhagen, Denmark", // PLACEHOLDER: guess
-  availability: "Open to new projects", // PLACEHOLDER
+  name: "Tay Hjørdie",
+  role: "Senior product designer",
+  headline: "Senior product designer making products people enjoy using.",
+  location: "Denmark", // GUESS
+  availability: "Senior product designer at Clever",
   intro:
-    "I design calm, useful interfaces for complex products, from first sketch to shipped component library.", // PLACEHOLDER
-  email: "hello@example.com", // PLACEHOLDER: public contact email
+    "15 years of designing apps for iOS, Android, watchOS and CarPlay, plus e-commerce sites, self-service portals and design systems.",
+  email: "tay@hjordie.dk",
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // PLACEHOLDER
-    { label: "Dribbble", href: "https://dribbble.com/" }, // PLACEHOLDER
-    { label: "Read.cv", href: "https://read.cv/" }, // PLACEHOLDER
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tay-hj%C3%B8rdie-45552743" },
   ],
 }
 
@@ -20,8 +19,10 @@ export type CaseStudy = {
   slug: string
   title: string
   client: string
-  year: string
+  /** Leave empty if unknown; it is hidden when empty. */
+  year?: string
   role: string
+  team: string
   summary: string
   tags: string[]
   /** Tailwind gradient used until real cover images exist. */
@@ -34,113 +35,111 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "fintech-onboarding",
-    title: "Halving drop-off in a banking app's onboarding",
-    client: "Fintech client",
-    year: "2025",
-    role: "Lead product designer",
-    summary:
-      "Rebuilt a 14-step sign-up into a guided flow with progressive identity checks.",
-    tags: ["Mobile", "Research", "Flows"],
-    cover: "from-amber-200 via-orange-200 to-rose-200",
+    slug: "clever",
+    title: "Planning EV charging stops for trips into the unknown",
+    client: "Clever",
+    role: "Senior product designer",
+    team: "UX designer, iOS, Android and backend developers",
+    summary: "Route planning, fast-charge filters and a shorter charging flow for Clever's app.",
+    tags: ["iOS", "Android", "Accessibility", "Design system"],
+    cover: "from-lime-200 via-emerald-200 to-teal-200",
     problem:
-      "New customers abandoned sign-up at the ID verification step. Support tickets about onboarding were the top category.",
+      "Drivers struggle to find relevant chargers when travelling somewhere new, and many cars can't plan charging stops on their own.",
     process: [
-      "Ran 8 usability sessions and mapped every point of friction.",
-      "Split identity checks so people could explore the app before verifying.",
-      "Prototyped three flow variants and tested them with real applicants.",
+      "Designed route planning that suggests charging stops along the way.",
+      "Added a map quick-filter and a brand mark for fast-charging stations.",
+      "Rebuilt the charging flow on iOS and Android with fewer steps, with live activities for active sessions.",
+      "Worked towards the European Accessibility Act, including full dynamic type support.",
+      "Kept Figma components in step with code components on both platforms.",
     ],
     outcome: [
-      { value: "−48%", label: "drop-off at verification" },
-      { value: "3 min", label: "median time to account" },
+      { value: "4,500", label: "routes planned every week" },
+      { value: "33%", label: "of users have changed their system font size" },
     ],
-    placeholder: true,
+    placeholder: false,
   },
   {
-    slug: "design-system",
-    title: "A design system three product teams actually use",
-    client: "B2B SaaS",
-    year: "2024",
-    role: "Design systems lead",
-    summary:
-      "Tokens, components and documentation shared between Figma and React.",
-    tags: ["Design system", "Tokens", "Documentation"],
-    cover: "from-sky-200 via-indigo-200 to-violet-200",
+    slug: "nuuday",
+    title: "One music app, two brands, rebuilt from the ground up",
+    client: "Nuuday · YouSee & Telmore",
+    role: "Senior digital designer",
+    team: "UX researcher and frontend developers",
+    summary: "New native iOS, Android and Apple Watch apps on a multi-brand design system.",
+    tags: ["iOS", "Android", "watchOS", "Multi-brand"],
+    cover: "from-violet-200 via-fuchsia-200 to-pink-200",
     problem:
-      "Three teams shipped three different button styles, and every new screen started from scratch.",
+      "The music apps ran on old technology with a dated UI, and every new brand meant more duplicated work.",
     process: [
-      "Audited 140 screens and grouped every repeated pattern.",
-      "Defined a token layer for colour, type, space and motion.",
-      "Paired with engineers to ship components with usage docs.",
+      "Rebuilt the native apps based on user feedback, testing and insights.",
+      "Used native sorting, navigation, context menus and gestures on each platform.",
+      "Designed light and dark modes.",
+      "Built a Figma system where one switch changes brand, theme and platform.",
+      "Added an Apple Watch remote after monthly reviews of customer feedback.",
     ],
     outcome: [
-      { value: "60+", label: "components shipped" },
-      { value: "2×", label: "faster feature design" },
+      { value: "450k", label: "active users, Denmark's #2 music app" },
+      { value: "3.8 → 4.4", label: "Google Play rating (App Store 3.9 → 4.2)" },
     ],
-    placeholder: true,
+    placeholder: false,
   },
   {
-    slug: "analytics-dashboard",
-    title: "Making an analytics dashboard readable at a glance",
-    client: "Data platform",
-    year: "2024",
-    role: "Product designer",
-    summary:
-      "Redesigned dense reporting into a dashboard that answers one question per view.",
-    tags: ["Web app", "Data viz", "Information design"],
-    cover: "from-emerald-200 via-teal-200 to-cyan-200",
+    slug: "pplus",
+    title: "A design system for a pension member portal",
+    client: "P+ Pension · at NoA Ignite",
+    role: "Senior digital designer",
+    team: "UX designer and frontend developers",
+    summary: "A refreshed site and member portal on a shared Figma and Storybook system.",
+    tags: ["Web", "Design system", "Storybook"],
+    cover: "from-sky-200 via-blue-200 to-indigo-200",
     problem:
-      "Customers exported data to spreadsheets because the in-app reports were too hard to read.",
+      "A move to a newer version of Umbraco was the chance to refresh the whole interface without starting from scratch.",
     process: [
-      "Interviewed 12 customers about the decisions they made with the data.",
-      "Restructured reports around those decisions instead of data sources.",
-      "Built a chart style guide for consistent, accessible charts.",
+      "Set up and maintained a design system in Figma and Storybook.",
+      "Defined tokens for buttons, icons, type and colour as a single source of truth.",
+      "Redesigned existing modules with the client during the migration.",
+      "Built a new website on the updated system as a base for future work.",
     ],
-    outcome: [
-      { value: "+35%", label: "weekly active users" },
-      { value: "−60%", label: "CSV exports" },
-    ],
-    placeholder: true,
+    outcome: [],
+    placeholder: false,
   },
   {
-    slug: "side-project",
-    title: "A tiny habit tracker, designed and built end to end",
-    client: "Side project",
-    year: "2023",
-    role: "Design & front-end",
-    summary: "An experiment in motion design and micro-interactions.",
-    tags: ["Motion", "Prototype", "Side project"],
-    cover: "from-fuchsia-200 via-pink-200 to-amber-100",
+    slug: "telenor",
+    title: "Bringing Telenor's new brand to web and apps",
+    client: "Telenor Denmark",
+    role: "Lead digital designer",
+    team: "UX designer, frontend developers and the agency ANTI",
+    summary: "Turned a group-wide rebrand into a design system matched to the CMS.",
+    tags: ["Web", "Rebrand", "Design system", "E-commerce"],
+    cover: "from-cyan-200 via-sky-200 to-blue-300",
     problem:
-      "I wanted to learn how far motion could carry an interface with almost no text.",
+      "The product overview had to stay simple for customers while leaving room for the discounts and campaigns the business needed.",
     process: [
-      "Designed the interaction model in a single afternoon of sketches.",
-      "Prototyped the motion in code with GSAP.",
-      "Shipped it to a handful of friends and iterated on feedback.",
+      "Worked with ANTI to turn the new brand guidelines into web and app design.",
+      "Built the guidelines into a design system for every digital touchpoint.",
+      "Designed CMS blocks with developers and mirrored them in Figma, so new pages came together fast.",
+      "Owned the look and feel of the digital products, helped hire designers and mentored a design student.",
     ],
-    outcome: [
-      { value: "1", label: "very happy designer" },
-      { value: "∞", label: "streaks kept" },
-    ],
-    placeholder: true,
+    outcome: [],
+    placeholder: false,
   },
 ]
 
 export const experience = [
-  // PLACEHOLDER: all roles are guesses
-  { period: "2023 — now", company: "Company name", title: "Senior product designer" },
-  { period: "2020 — 2023", company: "Company name", title: "Product designer" },
-  { period: "2018 — 2020", company: "Agency name", title: "UI designer" },
+  // GUESS: dates and order. Only Clever is confirmed as the current role.
+  { period: "Now", company: "Clever", title: "Senior product designer" },
+  { period: "—", company: "NoA Ignite", title: "Senior digital designer" },
+  { period: "—", company: "Nuuday", title: "Senior digital designer" },
+  { period: "—", company: "Telenor Denmark", title: "Lead digital designer" },
 ]
 
 export const skills = [
-  "Product strategy",
-  "Interaction design",
+  "Product design",
+  "iOS & Android",
+  "watchOS & CarPlay",
   "Design systems",
-  "Prototyping",
-  "User research",
-  "Motion",
+  "Accessibility",
+  "E-commerce",
+  "Self-service",
   "Figma",
-  "Paper",
-  "HTML & CSS",
+  "Storybook",
 ]

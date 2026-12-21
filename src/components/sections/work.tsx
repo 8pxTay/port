@@ -71,7 +71,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
           <div>
             <h3 className="text-lg font-medium leading-snug tracking-tight">{study.title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              {study.client} · {study.year}
+              {[study.client, study.year].filter(Boolean).join(" · ")}
             </p>
           </div>
           <ArrowUpRightIcon className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:text-foreground" />
@@ -89,10 +89,11 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
             </div>
             <DialogTitle className="mt-2 text-2xl font-semibold tracking-tight">{study.title}</DialogTitle>
             <DialogDescription>
-              {study.role} · {study.client} · {study.year}
+              {study.role} · {[study.client, study.year].filter(Boolean).join(" · ")}
             </DialogDescription>
           </DialogHeader>
 
+          {study.outcome.length > 0 && (
           <div className="grid grid-cols-2 gap-4">
             {study.outcome.map((o) => (
               <div key={o.label} className="rounded-xl bg-muted p-4">
@@ -101,10 +102,13 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
               </div>
             ))}
           </div>
+          )}
 
           <Separator />
 
           <div className="grid gap-6 text-base sm:grid-cols-[10rem_1fr]">
+            <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
+            <p className="text-pretty">{study.team}</p>
             <h4 className="text-sm font-medium text-muted-foreground">The problem</h4>
             <p className="text-pretty">{study.problem}</p>
             <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>

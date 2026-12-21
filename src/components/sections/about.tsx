@@ -28,11 +28,11 @@ export function About() {
       <div className="grid gap-12 md:grid-cols-[1fr_1.2fr]">
         <h2 data-reveal className="text-3xl font-semibold tracking-tight sm:text-4xl">About</h2>
         <div className="grid gap-10">
-          {/* PLACEHOLDER: bio */}
           <p data-reveal className="text-xl leading-relaxed text-pretty">
-            I am a product designer who likes the messy middle: turning research, constraints and
-            half-formed ideas into interfaces that feel obvious. I work closely with engineers and
-            care about the details that make a product feel considered.
+            I&rsquo;m a senior product designer at Clever, the Danish EV charging network. For
+            15 years I&rsquo;ve designed apps for iOS, Android, watchOS and CarPlay, e-commerce sites,
+            self-service portals and the design systems behind them, always aiming for products
+            people enjoy using.
           </p>
 
           <div data-reveal className="flex flex-wrap gap-2">

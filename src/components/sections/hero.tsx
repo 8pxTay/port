@@ -32,7 +32,7 @@ export function Hero() {
       </div>
 
       <h1 data-hero-title className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter text-balance sm:text-7xl md:text-8xl">
-        {site.role} crafting interfaces people enjoy.
+        {site.headline}
       </h1>
 
       <p data-hero-fade className="mt-8 max-w-xl text-lg text-muted-foreground text-pretty">
