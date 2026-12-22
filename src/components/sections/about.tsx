@@ -33,7 +33,7 @@ export function About() {
             people enjoy using.
           </p>
 
-          <div data-reveal className="w-full max-w-[602px]">
+          <div data-reveal className="w-full">
             <HeroShader />
           </div>
         </div>
