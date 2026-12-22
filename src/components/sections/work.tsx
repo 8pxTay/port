@@ -1,5 +1,5 @@
 import type React from "react"
-import { useRef } from "react"
+import { useMemo, useRef, useState } from "react"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -13,6 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { gsap, motion, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 import { MODAL_LAYOUT } from "@/content/config"
 
@@ -58,6 +59,47 @@ export function Work() {
   )
 }
 
+/**
+ * Case cover with a hover card (shadcn HoverCard on Base UI) showing the client name.
+ * The card follows the cursor across the image, sitting just below and to the right of it.
+ */
+function CoverHoverCard({ study, className }: { study: CaseStudy; className?: string }) {
+  // The card is anchored to a point at the cursor; a new anchor on each move repositions it.
+  const [point, setPoint] = useState({ x: 0, y: 0 })
+  const frame = useRef(0)
+  const anchor = useMemo(
+    () => ({ getBoundingClientRect: () => new DOMRect(point.x, point.y, 0, 0) }),
+    [point],
+  )
+  return (
+    <HoverCard>
+      <HoverCardTrigger
+        delay={150}
+        closeDelay={0}
+        render={<div className="relative block" />}
+        onPointerMove={(e) => {
+          const { clientX: x, clientY: y } = e
+          cancelAnimationFrame(frame.current)
+          frame.current = requestAnimationFrame(() => setPoint({ x, y }))
+        }}
+        onPointerEnter={(e) => setPoint({ x: e.clientX, y: e.clientY })}
+      >
+        <Cover study={study} className={className} />
+      </HoverCardTrigger>
+      <HoverCardContent
+        anchor={anchor}
+        side="bottom"
+        align="start"
+        alignOffset={14}
+        sideOffset={14}
+        className="pointer-events-none w-auto px-3 py-1.5 font-medium"
+      >
+        {study.client.split(" · ")[0]}
+      </HoverCardContent>
+    </HoverCard>
+  )
+}
+
 function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
   return (
     <Dialog>
@@ -68,7 +110,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
           wide && "md:col-span-2",
         )}
       >
-        <Cover study={study} className={cn("aspect-[4/3]", wide && "md:aspect-[21/9]")} />
+        <CoverHoverCard study={study} className={cn("aspect-[4/3]", wide && "md:aspect-[21/9]")} />
         <div className="flex items-start justify-between gap-4 px-1">
           <div>
             <h3 className="text-lg font-medium leading-snug tracking-tight">{study.title}</h3>
