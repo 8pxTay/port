@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
-import { gsap, motion, ScrollTrigger, SplitText, useGSAP, wordFlicker } from "@/lib/gsap"
+import { gsap, motion, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 import { MODAL_LAYOUT } from "@/content/config"
@@ -181,11 +181,6 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
   useGSAP(
     () => {
       gsap.matchMedia().add(motion.ok, () => {
-        const split = SplitText.create(scroller.current!.querySelectorAll("[data-prose] :is(p, h3, li, dt, dd)"), {
-          type: "words",
-        })
-        wordFlicker(split.words, scroller.current)
-
         // Appear: text blocks and images rise and fade in as they scroll into view,
         // like the cards on the front page.
         gsap.set("[data-appear]", { y: 60, autoAlpha: 0 })
@@ -197,10 +192,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
         })
         // The modal zooms in as it opens; measure again once it has settled.
         const t = gsap.delayedCall(0.3, () => ScrollTrigger.refresh())
-        return () => {
-          t.kill()
-          split.revert()
-        }
+        return () => t.kill()
       })
     },
     { scope: scroller },
@@ -220,8 +212,8 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
         <article className="mx-auto grid w-full max-w-[1106px] gap-28 text-black px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
           <header className="grid gap-12">
             <div className="grid justify-items-center gap-1 text-center text-sm">
-              <DialogTitle className="text-sm font-bold">{study.title}</DialogTitle>
-              <DialogDescription className="text-sm text-black">
+              <DialogTitle className="text-sm font-bold text-black">{study.title}</DialogTitle>
+              <DialogDescription className="text-sm text-[#000500]">
                 {[study.client, study.year].filter(Boolean).join(" · ")}
               </DialogDescription>
             </div>
@@ -258,7 +250,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
           {study.sections?.map((section) => (
             <section key={section.heading} className="grid gap-28 sm:gap-40">
               <Prose>
-                <h3 className="font-bold">{section.heading}</h3>
+                <h3 className="font-bold text-black">{section.heading}</h3>
                 {section.body.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -276,7 +268,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
 /** Small, narrow text block used by the full-screen layout. */
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div data-prose data-appear className="mx-auto grid w-full max-w-[553px] gap-4 text-[14px] leading-relaxed text-pretty text-black">
+    <div data-prose data-appear className="mx-auto grid w-full max-w-[553px] gap-4 text-[14px] leading-relaxed text-pretty text-[#000500]">
       {children}
     </div>
   )
