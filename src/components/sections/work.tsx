@@ -78,7 +78,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
         </div>
       </DialogTrigger>
 
-      <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-4xl">
+      <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-[1106px]">
         {/* The inner div scrolls, so the close button stays pinned to the top corner. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
