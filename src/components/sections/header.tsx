@@ -53,9 +53,7 @@ export function Header() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-transparent" />
       </div>
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="text-sm font-semibold tracking-tight">
-          {site.name}
-        </a>
+        <ScrambleName />
         <nav className="flex items-center gap-1">
           {nav.map((item) => (
             <Button key={item.href} variant="ghost" size="lg" render={<a href={item.href} />} nativeButton={false}>
@@ -65,5 +63,33 @@ export function Header() {
         </nav>
       </div>
     </header>
+  )
+}
+
+/**
+ * The name scrambles into place on load and again on hover (GSAP ScrambleText).
+ * An invisible copy keeps the link's width fixed, so nothing shifts while letters change.
+ */
+function ScrambleName() {
+  const ref = useRef<HTMLAnchorElement>(null)
+  const play = () => {
+    const el = ref.current?.querySelector("[data-scramble]")
+    if (!el || !window.matchMedia(motion.ok).matches) return
+    gsap.to(el, {
+      duration: 1,
+      ease: "none",
+      overwrite: true,
+      scrambleText: { text: site.name, chars: "upperAndLowerCase", speed: 0.6, revealDelay: 0.2 },
+    })
+  }
+  useGSAP(() => play(), { scope: ref })
+  return (
+    <a ref={ref} href="#top" onPointerEnter={play} className="relative text-sm font-semibold tracking-tight">
+      <span aria-hidden className="invisible">{site.name}</span>
+      <span data-scramble aria-hidden className="absolute inset-0 whitespace-nowrap">
+        {site.name}
+      </span>
+      <span className="sr-only">{site.name}</span>
+    </a>
   )
 }
