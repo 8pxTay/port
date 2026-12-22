@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils"
 const IMAGE = `${import.meta.env.BASE_URL}hero/portrait.webp`
 
 const SPEED = 2.51
-const SCALE = 0.5
+const SCALE = 1.62
+/** Resting position of the pattern, from Paper. */
+const OFFSET = { x: 0.61, y: -0.38 }
 /** How much bigger the gradient pattern gets while the pointer is over it. */
 const HOVER_SCALE = 1.6
 /** How far the pattern drifts towards the cursor (fraction of the box). */
@@ -50,8 +52,8 @@ export function HeroShader({ className }: { className?: string }) {
   useEffect(() => () => void gsap.killTweensOf(proxy.current), [])
 
   // Follow: the pattern drifts towards the cursor while it's over the image.
-  const [offset, setOffset] = useState({ x: 0, y: 0 })
-  const follow = useRef({ x: 0, y: 0 })
+  const [offset, setOffset] = useState(OFFSET)
+  const follow = useRef({ ...OFFSET })
   const driftTo = (x: number, y: number, duration: number) => {
     if (reduced) return
     gsap.to(follow.current, {
@@ -67,7 +69,7 @@ export function HeroShader({ className }: { className?: string }) {
     const r = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - r.left) / r.width - 0.5
     const ny = (e.clientY - r.top) / r.height - 0.5
-    driftTo(nx * FOLLOW, -ny * FOLLOW, 0.8)
+    driftTo(OFFSET.x + nx * FOLLOW, OFFSET.y - ny * FOLLOW, 0.8)
   }
   useEffect(() => () => void gsap.killTweensOf(follow.current), [])
 
@@ -77,7 +79,7 @@ export function HeroShader({ className }: { className?: string }) {
       onPointerMove={onMove}
       onPointerLeave={() => {
         easeTo(SPEED, SCALE)
-        driftTo(0, 0, 1.2)
+        driftTo(OFFSET.x, OFFSET.y, 1.2)
       }}
       className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl [clip-path:inset(0_round_1rem)] [transform:translateZ(0)]", className)}>
       <div
