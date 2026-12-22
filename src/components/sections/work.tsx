@@ -234,13 +234,13 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
             <dl className="grid grid-cols-[5rem_1fr] gap-x-4 gap-y-1 pt-2">
               {facts.map(([k, v]) => (
                 <div key={k} className="contents">
-                  <dt className="font-bold">{k}</dt>
+                  <dt className="font-bold text-foreground">{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
               {study.outcome.map((o) => (
                 <div key={o.label} className="contents">
-                  <dt className="font-bold">{o.value}</dt>
+                  <dt className="font-bold text-foreground">{o.value}</dt>
                   <dd>{o.label}</dd>
                 </div>
               ))}
