@@ -218,7 +218,15 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
               </DialogDescription>
             </div>
             <div data-appear>
-              <Cover study={study} className="aspect-[16/10] rounded-xl" />
+              {study.headerImage ? (
+                <img
+                  src={asset(study.slug, study.headerImage)}
+                  alt=""
+                  className="aspect-[16/10] w-full rounded-xl bg-muted object-cover"
+                />
+              ) : (
+                <Cover study={study} className="aspect-[16/10] rounded-xl" />
+              )}
             </div>
           </header>
 

@@ -29,6 +29,8 @@ export type CaseStudy = {
   cover: string
   /** Cover image in public/cases/<slug>/, placed on a background colour that matches its edges. */
   coverImage?: { src: string; bg: string }
+  /** Optional image for the top of the case view (cases/<slug>/<file>). Falls back to the card cover. */
+  headerImage?: string
   problem: string
   process: string[]
   outcome: { value: string; label: string }[]
@@ -70,6 +72,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ["iOS", "Android", "CarPlay & Android Auto", "Accessibility", "Design system"],
     cover: "from-lime-200 via-emerald-200 to-teal-200",
     coverImage: { src: "cover.webp", bg: "#d5d5d5" },
+    headerImage: "header.webp",
     problem:
       "Clever wants charging on the road to be as effortless as possible. In a cross-functional team I design the customer-facing interfaces for mobile and in-car use, from search and map, CarPlay and Android Auto to filtering, route planning and quick session starts. I also own and maintain the design system together with the developers.",
     process: [],
