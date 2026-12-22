@@ -80,7 +80,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
 
       <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-[1106px]">
         {/* The inner div scrolls, so the close button stays pinned to the top corner. */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
           <div className="grid gap-8 p-6 sm:p-10">
             <DialogHeader>
