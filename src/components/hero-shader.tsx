@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils"
 
 /**
  * Image with a GrainGradient shader on top, exported from Paper
- * (app.paper.design file 01MAE7966NM10J0YTHRGGCZ0ZK, Dec 22, 2026)
+ * (app.paper.design file 01MAE7966NM10J0YTHRGGCZ0ZK, frame aI, Dec 22, 2026)
  * and made responsive: it fills its square box instead of a fixed 602px.
  * The portrait is served from public/hero/portrait.webp.
  */
 const IMAGE = `${import.meta.env.BASE_URL}hero/portrait.webp`
 
-const SPEED = 1.73
+const SPEED = 2.51
+const SCALE = 1.93
 /** How much faster the shader runs while the pointer is over it. */
 const HOVER_BOOST = 4
 /** How much bigger the gradient pattern gets while the pointer is over it. */
@@ -30,8 +31,8 @@ export function HeroShader({ className }: { className?: string }) {
 
   // Hover: ease the speed up while the pointer is over the image, and back down after.
   const [speed, setSpeed] = useState(SPEED)
-  const [scale, setScale] = useState(1)
-  const proxy = useRef({ v: SPEED, s: 1 })
+  const [scale, setScale] = useState(SCALE)
+  const proxy = useRef({ v: SPEED, s: SCALE })
   const easeTo = (v: number, sc: number) => {
     if (reduced) return
     gsap.to(proxy.current, {
@@ -50,8 +51,8 @@ export function HeroShader({ className }: { className?: string }) {
 
   return (
     <div
-      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST, HOVER_SCALE)}
-      onPointerLeave={() => easeTo(SPEED, 1)}
+      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST, SCALE * HOVER_SCALE)}
+      onPointerLeave={() => easeTo(SPEED, SCALE)}
       className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
       <div
         className="absolute inset-0 bg-cover bg-[position:50%] saturate-0 mix-blend-saturation"
@@ -67,7 +68,7 @@ export function HeroShader({ className }: { className?: string }) {
         intensity={0.5}
         noise={0.9}
         shape="corners"
-        frame={30861458.008803584}
+        frame={31210344.167801153}
         // Greyscale versions of Paper's #7300FF, #EBA8FF, #00BFFF, #4761BC (same brightness).
         colors={["#3F3F3F", "#C6C6C6", "#8D8D8D", "#646464"]}
         colorBack="#00000000"
