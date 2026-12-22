@@ -13,8 +13,6 @@ const IMAGE = `${import.meta.env.BASE_URL}hero/portrait.webp`
 
 const SPEED = 2.51
 const SCALE = 1.93
-/** How much faster the shader runs while the pointer is over it. */
-const HOVER_BOOST = 4
 /** How much bigger the gradient pattern gets while the pointer is over it. */
 const HOVER_SCALE = 1.6
 
@@ -29,7 +27,7 @@ export function HeroShader({ className }: { className?: string }) {
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
-  // Hover: ease the speed up while the pointer is over the image, and back down after.
+  // Hover: ease the shader to a stop and scale the pattern up; resume on leave.
   const [speed, setSpeed] = useState(SPEED)
   const [scale, setScale] = useState(SCALE)
   const proxy = useRef({ v: SPEED, s: SCALE })
@@ -51,7 +49,7 @@ export function HeroShader({ className }: { className?: string }) {
 
   return (
     <div
-      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST, SCALE * HOVER_SCALE)}
+      onPointerEnter={() => easeTo(0, SCALE * HOVER_SCALE)}
       onPointerLeave={() => easeTo(SPEED, SCALE)}
       className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
       <div
@@ -70,7 +68,7 @@ export function HeroShader({ className }: { className?: string }) {
         shape="corners"
         frame={31210344.167801153}
         // Greyscale versions of Paper's #7300FF, #EBA8FF, #00BFFF, #4761BC (same brightness).
-        colors={["#3F3F3F", "#C6C6C6", "#8D8D8D", "#646464"]}
+        colors={["#7300FF", "#EBA8FF", "#00BFFF", "#4761BC"]}
         colorBack="#00000000"
         className="absolute inset-0 size-full opacity-70 mix-blend-screen"
         style={{ backgroundColor: "#000000" }}
