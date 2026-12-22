@@ -174,14 +174,17 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
           )}
         />
       )}
-      <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
-        <span className={cn("text-sm font-medium text-black/70", img && "max-w-[45%]")}>{study.summary}</span>
-        {study.placeholder && (
-          <Badge variant="outline" className="shrink-0 border-black/20 bg-white/60 text-black/70">
-            Placeholder
-          </Badge>
-        )}
-      </div>
+      {/* Gradient covers get the summary as a caption; image covers stay clean. */}
+      {!img && (
+        <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
+          <span className="text-sm font-medium text-black/70">{study.summary}</span>
+          {study.placeholder && (
+            <Badge variant="outline" className="shrink-0 border-black/20 bg-white/60 text-black/70">
+              Placeholder
+            </Badge>
+          )}
+        </div>
+      )}
     </div>
   )
 }
