@@ -39,6 +39,7 @@ export function Contact() {
           {site.links.map((l) => (
             <Button
               key={l.label}
+              size="lg"
               variant="outline"
               className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
               render={<a href={l.href} target="_blank" rel="noreferrer" />}

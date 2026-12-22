@@ -32,7 +32,7 @@ export function Header() {
         </a>
         <nav className="flex items-center gap-1">
           {nav.map((item) => (
-            <Button key={item.href} variant="ghost" size="sm" render={<a href={item.href} />} nativeButton={false}>
+            <Button key={item.href} variant="ghost" size="lg" render={<a href={item.href} />} nativeButton={false}>
               {item.label}
             </Button>
           ))}
