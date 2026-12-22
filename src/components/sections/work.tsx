@@ -154,16 +154,28 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
 }
 
 function Cover({ study, className }: { study: CaseStudy; className?: string }) {
+  const img = study.coverImage
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}>
-      <div
-        className={cn(
-          "absolute inset-0 bg-gradient-to-br transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]",
-          study.cover,
-        )}
-      />
+    <div
+      className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}
+      style={img ? { backgroundColor: img.bg } : undefined}
+    >
+      {img ? (
+        <img
+          src={asset(study.slug, img.src)}
+          alt=""
+          className="absolute inset-y-0 right-[8%] h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_25%,black_94%,transparent)] transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+        />
+      ) : (
+        <div
+          className={cn(
+            "absolute inset-0 bg-gradient-to-br transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]",
+            study.cover,
+          )}
+        />
+      )}
       <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
-        <span className="text-sm font-medium text-black/70">{study.summary}</span>
+        <span className={cn("text-sm font-medium text-black/70", img && "max-w-[45%]")}>{study.summary}</span>
         {study.placeholder && (
           <Badge variant="outline" className="shrink-0 border-black/20 bg-white/60 text-black/70">
             Placeholder
@@ -174,15 +186,42 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
   )
 }
 
+const asset = (slug: string, file: string) => `${import.meta.env.BASE_URL}cases/${slug}/${file}`
+
+/** Muted looping clip. Autoplays only when the visitor allows motion; otherwise shows controls. */
+function Clip({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const reduced = typeof window !== "undefined" && window.matchMedia(motion.reduced).matches
+  return (
+    <video
+      src={src}
+      poster={poster}
+      aria-label={label}
+      muted
+      loop
+      playsInline
+      autoPlay={!reduced}
+      controls={reduced}
+      preload="metadata"
+      className="w-full rounded-xl bg-muted"
+    />
+  )
+}
+
 /** Image files go in public/cases/<slug>/ and are listed in site.ts. */
 function Gallery({ study, images }: { study: CaseStudy; images: CaseImage[] }) {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       {images.map((img, i) => (
         <figure key={i} className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
-          {img.src && !img.pending ? (
+          {img.src && !img.pending && img.src.endsWith(".mp4") ? (
+            <Clip
+              src={asset(study.slug, img.src)}
+              poster={asset(study.slug, img.src.replace(/\.mp4$/, "-poster.webp"))}
+              label={img.alt}
+            />
+          ) : img.src && !img.pending ? (
             <img
-              src={`${import.meta.env.BASE_URL}cases/${study.slug}/${img.src}`}
+              src={asset(study.slug, img.src)}
               alt={img.alt}
               loading="lazy"
               className="w-full rounded-xl bg-muted"

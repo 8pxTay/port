@@ -27,6 +27,8 @@ export type CaseStudy = {
   tags: string[]
   /** Tailwind gradient used until real cover images exist. */
   cover: string
+  /** Cover image in public/cases/<slug>/, placed on a background colour that matches its edges. */
+  coverImage?: { src: string; bg: string }
   problem: string
   process: string[]
   outcome: { value: string; label: string }[]
@@ -42,7 +44,7 @@ export type CaseStudy = {
 }
 
 export type CaseImage = {
-  /** File name inside public/cases/<slug>/. */
+  /** File name inside public/cases/<slug>/. An .mp4 plays as a muted loop, with <name>-poster.webp as its still. */
   src?: string
   alt: string
   caption?: string
@@ -67,6 +69,7 @@ export const caseStudies: CaseStudy[] = [
       "Search, map, filters, route planning, charging and the design system behind Clever's apps.",
     tags: ["iOS", "Android", "CarPlay & Android Auto", "Accessibility", "Design system"],
     cover: "from-lime-200 via-emerald-200 to-teal-200",
+    coverImage: { src: "cover.webp", bg: "#d5d5d5" },
     problem:
       "Clever wants charging on the road to be as effortless as possible. In a cross-functional team I design the customer-facing interfaces for mobile and in-car use, from search and map, CarPlay and Android Auto to filtering, route planning and quick session starts. I also own and maintain the design system together with the developers.",
     process: [],
@@ -81,14 +84,21 @@ export const caseStudies: CaseStudy[] = [
           "Drivers often struggle to find relevant chargers on a trip, especially somewhere new, and many cars can't plan charging stops on their own.",
           "We built suggested charging stops, which recommends relevant stops along the route. Every week people create 4,500 routes and share 2,500 of them to Google or Apple Maps.",
         ],
-        images: [{ src: "route.jpg", alt: "Route planning with suggested charging stops", pending: true }],
+        images: [
+          { src: "routeplanner.mp4", alt: "Planning a route with suggested charging stops" },
+          { src: "route-image.webp", alt: "Suggested charging stops on a route across Denmark", wide: false },
+          { src: "route-photo.webp", alt: "A Clever charger by the harbour", wide: false },
+        ],
       },
       {
         heading: "Better overview and filtering",
         body: [
           "A quick filter on the map shows only fast-charging points. Fast-charging stations also get a brand mark, so the map signals a higher level of service, such as a Clever Café or restrooms.",
         ],
-        images: [{ src: "map.jpg", alt: "Map with fast-charging filter and brand marks", pending: true }],
+        images: [
+          { src: "quickfilter.mp4", alt: "Turning on the ultra-fast quick filter on the map" },
+          { src: "map.webp", alt: "Map, filter settings and station details" },
+        ],
       },
       {
         heading: "Accessibility",
@@ -96,7 +106,9 @@ export const caseStudies: CaseStudy[] = [
           "We made sure the app meets the European Accessibility Act, so it can be used regardless of disability, and aimed past compliance to make it better for everyone.",
           "33% of our users have changed their system font size, so supporting text scaling was an obvious choice. The supported features are listed in the App Store.",
         ],
-        images: [{ src: "acc.jpg", alt: "The app with large dynamic type", pending: true }],
+        images: [
+          { src: "accessibility.webp", alt: "The App Store listing of Clever's supported accessibility features" },
+        ],
       },
       {
         heading: "Improved charging experience",
@@ -105,8 +117,11 @@ export const caseStudies: CaseStudy[] = [
           "Now you pick an outlet and start, or use the camera scanner. Active sessions show as a live activity on both platforms.",
         ],
         images: [
-          { src: "swipetostart.jpg", alt: "Swipe to start a charging session", wide: false, pending: true },
-          { src: "liveactivity.jpg", alt: "Charging session as a live activity", wide: false, pending: true },
+          { src: "swipe-to-start.webp", alt: "Swipe to start charging" },
+          { src: "chargeflow.webp", alt: "Choosing an outlet and starting a session" },
+          { src: "camerascan.mp4", alt: "Starting a session by scanning the charger with the camera" },
+          { src: "car.webp", alt: "Plugging in a Clever charger", wide: false },
+          { src: "liveactivity.webp", alt: "Charging status as a live activity on the lock screen", wide: false },
         ],
       },
       {
@@ -116,9 +131,9 @@ export const caseStudies: CaseStudy[] = [
           "Every Figma component and token is available in code on Android and iOS. Dynamic type is built in, and components and patterns are split by platform where conventions differ.",
         ],
         images: [
-          { src: "typo.jpg", alt: "Typography and dynamic type scale", pending: true },
-          { src: "lists.jpg", alt: "List components", wide: false, pending: true },
-          { src: "buttons.jpg", alt: "Button components", wide: false, pending: true },
+          { src: "darkmode.mp4", alt: "Components switching between light and dark mode in Figma" },
+          { src: "buttons.webp", alt: "Button components and states" },
+          { src: "lists.webp", alt: "List components" },
         ],
       },
     ],
