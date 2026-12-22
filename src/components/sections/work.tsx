@@ -168,7 +168,7 @@ function ClassicModal({ study }: { study: CaseStudy }) {
  */
 function FullscreenModal({ study }: { study: CaseStudy }) {
   return (
-    <DialogContent className="flex h-[calc(100svh-1rem)] w-[calc(100vw-1rem)] max-w-none flex-col overflow-hidden rounded-2xl bg-background p-0 ring-0 sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] sm:max-w-none">
+    <DialogContent className="flex h-[calc(100svh-2rem)] w-[calc(100vw-2rem)] max-w-none flex-col overflow-hidden rounded-2xl bg-background p-0 ring-0 sm:h-[calc(100svh-6rem)] sm:w-[calc(100vw-6rem)] sm:max-w-none">
       <FullscreenBody study={study} />
     </DialogContent>
   )

@@ -3,6 +3,14 @@ import { Button } from "@/components/ui/button"
 import { gsap, motion, useGSAP } from "@/lib/gsap"
 import { site } from "@/content/site"
 
+/** Stacked blur layers: stronger blur covers less height, so the blur eases out downwards. */
+const FADE_LAYERS = [
+  { blur: 1, to: 100 },
+  { blur: 3, to: 80 },
+  { blur: 8, to: 60 },
+  { blur: 16, to: 40 },
+]
+
 const nav = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
@@ -24,9 +32,27 @@ export function Header() {
   return (
     <header
       ref={ref}
-      className="sticky top-0 z-40 border-b border-transparent bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      className="sticky top-0 z-40"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      {/* Progressive fade: content scrolling under the nav is washed into the
+          background and blurred, both strongest at the top and fading to nothing
+          below the nav, so there is no hard edge. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32">
+        {FADE_LAYERS.map(({ blur, to }) => (
+          <div
+            key={blur}
+            className="absolute inset-0"
+            style={{
+              backdropFilter: `blur(${blur}px)`,
+              WebkitBackdropFilter: `blur(${blur}px)`,
+              maskImage: `linear-gradient(to bottom, black 0%, black ${to * 0.5}%, transparent ${to}%)`,
+              WebkitMaskImage: `linear-gradient(to bottom, black 0%, black ${to * 0.5}%, transparent ${to}%)`,
+            }}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-transparent" />
+      </div>
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="text-sm font-semibold tracking-tight">
           {site.name}
         </a>
