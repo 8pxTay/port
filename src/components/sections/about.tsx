@@ -1,8 +1,6 @@
 import { useRef } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
 import { gsap, motion, useGSAP } from "@/lib/gsap"
-import { experience, skills } from "@/content/site"
+import { HeroShader } from "@/components/hero-shader"
 
 export function About() {
   const ref = useRef<HTMLElement>(null)
@@ -35,28 +33,8 @@ export function About() {
             people enjoy using.
           </p>
 
-          <div data-reveal className="flex flex-wrap gap-2">
-            {skills.map((s) => (
-              <Badge key={s} variant="outline" className="h-7 px-3 text-sm">
-                {s}
-              </Badge>
-            ))}
-          </div>
-
-          <div data-reveal>
-            <h3 className="mb-4 text-sm font-medium text-muted-foreground">Experience</h3>
-            <ul>
-              {experience.map((job, i) => (
-                <li key={i}>
-                  {i > 0 && <Separator />}
-                  <div className="grid grid-cols-[7rem_1fr] gap-4 py-4 text-sm sm:grid-cols-[9rem_1fr_auto]">
-                    <span className="text-muted-foreground tabular-nums">{job.period}</span>
-                    <span className="font-medium">{job.title}</span>
-                    <span className="col-start-2 text-muted-foreground sm:col-start-auto">{job.company}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <div data-reveal className="w-full max-w-[602px]">
+            <HeroShader />
           </div>
         </div>
       </div>
