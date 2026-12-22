@@ -17,8 +17,8 @@ const SCALE = 1.62
 const OFFSET = { x: 0.61, y: -0.38 }
 /** How much bigger the gradient pattern gets while the pointer is over it. */
 const HOVER_SCALE = 1.6
-/** How far the pattern drifts towards the cursor (fraction of the box). */
-const FOLLOW = 0.6
+/** How far the pattern travels with the cursor: 2 = one box width from edge to edge. */
+const FOLLOW = 2
 
 export function HeroShader({ className }: { className?: string }) {
   // Stop the shader moving for visitors who turn off motion.
@@ -51,7 +51,7 @@ export function HeroShader({ className }: { className?: string }) {
   }
   useEffect(() => () => void gsap.killTweensOf(proxy.current), [])
 
-  // Follow: the pattern drifts towards the cursor while it's over the image.
+  // Follow: the pattern moves freely with the cursor while it's over the image.
   const [offset, setOffset] = useState(OFFSET)
   const follow = useRef({ ...OFFSET })
   const driftTo = (x: number, y: number, duration: number) => {
@@ -69,7 +69,7 @@ export function HeroShader({ className }: { className?: string }) {
     const r = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - r.left) / r.width - 0.5
     const ny = (e.clientY - r.top) / r.height - 0.5
-    driftTo(OFFSET.x + nx * FOLLOW, OFFSET.y - ny * FOLLOW, 0.8)
+    driftTo(OFFSET.x + nx * FOLLOW, OFFSET.y - ny * FOLLOW, 0.4)
   }
   useEffect(() => () => void gsap.killTweensOf(follow.current), [])
 
