@@ -108,7 +108,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
 
             <Separator />
 
-            <div className="grid gap-6 text-base sm:grid-cols-[10rem_1fr]">
+            <div className="grid gap-6 text-base sm:grid-cols-[16rem_1fr]">
               <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
               <p className="text-pretty">{study.team}</p>
               <h4 className="text-sm font-medium text-muted-foreground">Context</h4>
@@ -128,9 +128,9 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
             {study.sections?.map((section) => (
               <section key={section.heading} className="grid gap-6">
                 <Separator />
-                <div className="grid gap-4">
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{section.heading}</h3>
-                  <div className="grid max-w-3xl gap-3 text-base">
+                <div className="grid gap-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+                  <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">{section.heading}</h3>
+                  <div className="grid gap-3 text-base sm:pt-1.5">
                     {section.body.map((para) => (
                       <p key={para} className="text-pretty">{para}</p>
                     ))}
