@@ -51,9 +51,9 @@ export function HeroShader({ className }: { className?: string }) {
     <div
       onPointerEnter={() => easeTo(0, SCALE * HOVER_SCALE)}
       onPointerLeave={() => easeTo(SPEED, SCALE)}
-      className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
+      className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl [clip-path:inset(0_round_1rem)] [transform:translateZ(0)]", className)}>
       <div
-        className="absolute inset-0 bg-cover bg-[position:50%] saturate-0 mix-blend-saturation"
+        className="absolute inset-0 rounded-2xl bg-cover bg-[position:50%] saturate-0 mix-blend-saturation"
         style={{ backgroundImage: `url(${IMAGE})` }}
       />
       <GrainGradient
@@ -67,10 +67,9 @@ export function HeroShader({ className }: { className?: string }) {
         noise={0.9}
         shape="corners"
         frame={31210344.167801153}
-        // Greyscale versions of Paper's #7300FF, #EBA8FF, #00BFFF, #4761BC (same brightness).
         colors={["#7300FF", "#EBA8FF", "#00BFFF", "#4761BC"]}
         colorBack="#00000000"
-        className="absolute inset-0 size-full opacity-70 mix-blend-screen"
+        className="absolute inset-0 size-full overflow-hidden rounded-2xl opacity-70 mix-blend-screen"
         style={{ backgroundColor: "#000000" }}
       />
     </div>
