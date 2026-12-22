@@ -1,6 +1,6 @@
 import { GrainGradient } from "@paper-design/shaders-react"
-import { useEffect, useState } from "react"
-import { motion } from "@/lib/gsap"
+import { useEffect, useRef, useState } from "react"
+import { gsap, motion } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 
 /**
@@ -10,6 +10,10 @@ import { cn } from "@/lib/utils"
  * The portrait is served from public/hero/portrait.webp.
  */
 const IMAGE = `${import.meta.env.BASE_URL}hero/portrait.webp`
+
+const SPEED = 1.73
+/** How much faster the shader runs while the pointer is over it. */
+const HOVER_BOOST = 4
 
 export function HeroShader({ className }: { className?: string }) {
   // Stop the shader moving for visitors who turn off motion.
@@ -22,14 +26,32 @@ export function HeroShader({ className }: { className?: string }) {
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
+  // Hover: ease the speed up while the pointer is over the image, and back down after.
+  const [speed, setSpeed] = useState(SPEED)
+  const proxy = useRef({ v: SPEED })
+  const easeTo = (v: number) => {
+    if (reduced) return
+    gsap.to(proxy.current, {
+      v,
+      duration: 0.8,
+      ease: "power2.out",
+      overwrite: true,
+      onUpdate: () => setSpeed(proxy.current.v),
+    })
+  }
+  useEffect(() => () => void gsap.killTweensOf(proxy.current), [])
+
   return (
-    <div className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
+    <div
+      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST)}
+      onPointerLeave={() => easeTo(SPEED)}
+      className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
       <div
         className="absolute inset-0 bg-cover bg-[position:50%] saturate-0 mix-blend-saturation"
         style={{ backgroundImage: `url(${IMAGE})` }}
       />
       <GrainGradient
-        speed={reduced ? 0 : 1.73}
+        speed={reduced ? 0 : speed}
         scale={1}
         rotation={0}
         offsetX={0}
