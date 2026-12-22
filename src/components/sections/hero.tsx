@@ -1,11 +1,8 @@
 import { useRef } from "react"
 import { ArrowDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { gsap, motion, SplitText, useGSAP } from "@/lib/gsap"
+import { gsap, motion, SplitText, useGSAP, wordFlicker } from "@/lib/gsap"
 import { site } from "@/content/site"
-
-/** Resting opacity of headline letters before the scroll lights them. */
-const DIM = 0.15
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -24,18 +21,7 @@ export function Hero() {
         // Highlight flicker: each word is lit while it sits in the middle of the screen
         // and flickers out as it scrolls towards the top (and back on when scrolling up).
         // A small random offset per word staggers them, so a line never fades as one block.
-        split.words.forEach((word) => {
-          const offset = gsap.utils.random(-0.06, 0.06)
-          gsap
-            .timeline({
-              scrollTrigger: { trigger: word, start: "top bottom", end: "bottom top", scrub: 0.3 },
-              defaults: { easeEach: "steps(1)", ease: "none" },
-            })
-            .set(word, { opacity: DIM }, 0)
-            .to(word, { keyframes: { opacity: [DIM, 0.7, 0.3, 1] }, duration: 0.12 }, 0.1 + offset)
-            .to(word, { keyframes: { opacity: [1, 0.4, 0.85, DIM] }, duration: 0.12 }, 0.8 + offset)
-            .set({}, {}, 1) // pin the timeline length to 1 so positions read as scroll progress
-        })
+        wordFlicker(split.words)
 
         return () => split.revert()
       })

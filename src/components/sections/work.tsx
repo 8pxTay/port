@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
-import { gsap, motion, ScrollTrigger, useGSAP } from "@/lib/gsap"
+import { gsap, motion, ScrollTrigger, SplitText, useGSAP, wordFlicker } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 import { MODAL_LAYOUT } from "@/content/config"
@@ -167,6 +167,45 @@ function ClassicModal({ study }: { study: CaseStudy }) {
  * rounded images and generous space between blocks (after the dmcg.co reference).
  */
 function FullscreenModal({ study }: { study: CaseStudy }) {
+  return (
+    <DialogContent className="flex h-[calc(100svh-1rem)] w-[calc(100vw-1rem)] max-w-none flex-col overflow-hidden rounded-2xl bg-background p-0 ring-0 sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] sm:max-w-none">
+      <FullscreenBody study={study} />
+    </DialogContent>
+  )
+}
+
+/** Mounted only while the modal is open, so the scroll effects can find their elements. */
+function FullscreenBody({ study }: { study: CaseStudy }) {
+  const scroller = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(motion.ok, () => {
+        const split = SplitText.create(scroller.current!.querySelectorAll("[data-prose] :is(p, h3, li, dt, dd)"), {
+          type: "words",
+        })
+        wordFlicker(split.words, scroller.current)
+
+        // Appear: text blocks and images rise and fade in as they scroll into view,
+        // like the cards on the front page.
+        gsap.set("[data-appear]", { y: 60, autoAlpha: 0 })
+        ScrollTrigger.batch("[data-appear]", {
+          scroller: scroller.current,
+          start: "top 90%",
+          once: true,
+          onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.12 }),
+        })
+        // The modal zooms in as it opens; measure again once it has settled.
+        const t = gsap.delayedCall(0.3, () => ScrollTrigger.refresh())
+        return () => {
+          t.kill()
+          split.revert()
+        }
+      })
+    },
+    { scope: scroller },
+  )
+
   const facts = [
     ["Role", study.role],
     ["Client", study.client],
@@ -174,23 +213,27 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
     ...(study.year ? [["Year", study.year]] : []),
   ]
   return (
-    <DialogContent className="flex h-[calc(100svh-1rem)] w-[calc(100vw-1rem)] max-w-none flex-col overflow-hidden rounded-2xl bg-background p-0 ring-0 sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] sm:max-w-none">
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <article className="mx-auto grid w-full max-w-[1106px] gap-28 px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
+    <div
+      ref={scroller}
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+        <article className="mx-auto grid w-full max-w-[1106px] gap-28 text-black px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
           <header className="grid gap-12">
             <div className="grid justify-items-center gap-1 text-center text-sm">
-              <DialogTitle className="text-sm font-medium">{study.title}</DialogTitle>
-              <DialogDescription className="text-sm text-muted-foreground">
+              <DialogTitle className="text-sm font-bold">{study.title}</DialogTitle>
+              <DialogDescription className="text-sm text-black">
                 {[study.client, study.year].filter(Boolean).join(" · ")}
               </DialogDescription>
             </div>
-            <Cover study={study} className="aspect-[16/10] rounded-xl" />
+            <div data-appear>
+              <Cover study={study} className="aspect-[16/10] rounded-xl" />
+            </div>
           </header>
 
           <Prose>
             <p>{study.problem}</p>
             {study.process.length > 0 && (
-              <ol className="list-decimal pl-4 marker:text-muted-foreground">
+              <ol className="list-decimal pl-4">
                 {study.process.map((step) => (
                   <li key={step}>{step}</li>
                 ))}
@@ -199,14 +242,14 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
             <dl className="grid grid-cols-[5rem_1fr] gap-x-4 gap-y-1 pt-2">
               {facts.map(([k, v]) => (
                 <div key={k} className="contents">
-                  <dt className="text-muted-foreground">{k}</dt>
+                  <dt>{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
               {study.outcome.map((o) => (
                 <div key={o.label} className="contents">
-                  <dt className="font-medium">{o.value}</dt>
-                  <dd className="text-muted-foreground">{o.label}</dd>
+                  <dt className="font-bold">{o.value}</dt>
+                  <dd>{o.label}</dd>
                 </div>
               ))}
             </dl>
@@ -215,7 +258,7 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
           {study.sections?.map((section) => (
             <section key={section.heading} className="grid gap-28 sm:gap-40">
               <Prose>
-                <h3 className="font-medium">{section.heading}</h3>
+                <h3 className="font-bold">{section.heading}</h3>
                 {section.body.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -226,15 +269,14 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
 
           {study.images.length > 0 && <Gallery study={study} images={study.images} captions={false} />}
         </article>
-      </div>
-    </DialogContent>
+    </div>
   )
 }
 
 /** Small, narrow text block used by the full-screen layout. */
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-[553px] gap-4 text-[14px] leading-relaxed text-pretty text-foreground/80">
+    <div data-prose data-appear className="mx-auto grid w-full max-w-[553px] gap-4 text-[14px] leading-relaxed text-pretty text-black">
       {children}
     </div>
   )
@@ -299,7 +341,7 @@ function Gallery({
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       {images.map((img, i) => (
-        <figure key={i} className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
+        <figure key={i} data-appear className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
           {img.src && !img.pending && img.src.endsWith(".mp4") ? (
             <Clip
               src={asset(study.slug, img.src)}
