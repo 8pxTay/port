@@ -211,7 +211,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
     >
         <article className="mx-auto grid w-full max-w-[1106px] gap-28 text-black px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
           <header className="grid gap-12">
-            <div className="mx-auto grid w-full max-w-[553px] gap-2 text-sm">
+            <div className="mx-auto grid w-full max-w-[553px] justify-items-center gap-2 text-center text-sm">
               <DialogTitle className="text-3xl font-bold tracking-tight text-balance text-black sm:text-4xl">{study.title}</DialogTitle>
               <DialogDescription className="order-first text-sm text-[#737373]">
                 {[study.client, study.year].filter(Boolean).join(" · ")}
