@@ -16,6 +16,8 @@ const SPEED = 1.73
 const HOVER_BOOST = 4
 /** How far the gradient turns (degrees) while the pointer is over it. */
 const HOVER_ROTATION = 90
+/** How much bigger the gradient pattern gets while the pointer is over it. */
+const HOVER_SCALE = 1.6
 
 export function HeroShader({ className }: { className?: string }) {
   // Stop the shader moving for visitors who turn off motion.
@@ -32,18 +34,21 @@ export function HeroShader({ className }: { className?: string }) {
   // Rotation turns the gradient too, easing a little slower than the speed.
   const [speed, setSpeed] = useState(SPEED)
   const [rotation, setRotation] = useState(0)
-  const proxy = useRef({ v: SPEED, r: 0 })
-  const easeTo = (v: number, r: number) => {
+  const [scale, setScale] = useState(1)
+  const proxy = useRef({ v: SPEED, r: 0, s: 1 })
+  const easeTo = (v: number, r: number, sc: number) => {
     if (reduced) return
     gsap.to(proxy.current, {
       v,
       r,
+      s: sc,
       duration: 1.2,
       ease: "power2.out",
       overwrite: true,
       onUpdate: () => {
         setSpeed(proxy.current.v)
         setRotation(proxy.current.r)
+        setScale(proxy.current.s)
       },
     })
   }
@@ -51,8 +56,8 @@ export function HeroShader({ className }: { className?: string }) {
 
   return (
     <div
-      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST, HOVER_ROTATION)}
-      onPointerLeave={() => easeTo(SPEED, 0)}
+      onPointerEnter={() => easeTo(SPEED * HOVER_BOOST, HOVER_ROTATION, HOVER_SCALE)}
+      onPointerLeave={() => easeTo(SPEED, 0, 1)}
       className={cn("relative isolate aspect-square w-full overflow-hidden rounded-2xl", className)}>
       <div
         className="absolute inset-0 bg-cover bg-[position:50%] saturate-0 mix-blend-saturation"
@@ -60,7 +65,7 @@ export function HeroShader({ className }: { className?: string }) {
       />
       <GrainGradient
         speed={reduced ? 0 : speed}
-        scale={1}
+        scale={scale}
         rotation={rotation}
         offsetX={0}
         offsetY={0}
