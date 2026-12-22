@@ -240,7 +240,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
               ))}
               {study.outcome.map((o) => (
                 <div key={o.label} className="contents">
-                  <dt className="font-bold">{o.value}</dt>
+                  <dt>{o.value}</dt>
                   <dd>{o.label}</dd>
                 </div>
               ))}
