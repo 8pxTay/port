@@ -234,7 +234,7 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
 /** Small, narrow text block used by the full-screen layout. */
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-[440px] gap-4 text-[14px] leading-relaxed text-pretty text-foreground/80">
+    <div className="mx-auto grid w-full max-w-[553px] gap-4 text-[14px] leading-relaxed text-pretty text-foreground/80">
       {children}
     </div>
   )
