@@ -22,9 +22,9 @@ export function Contact() {
   )
 
   return (
-    <section ref={ref} id="contact" className="scroll-mt-16 bg-primary text-primary-foreground">
+    <section ref={ref} id="contact" className="scroll-mt-16 border-t bg-background text-foreground">
       <div className="mx-auto max-w-6xl px-6 py-28">
-        <p className="mb-6 text-sm opacity-70">Have a project in mind?</p>
+        <p className="mb-6 text-sm text-muted-foreground">Have a project in mind?</p>
         <div className="overflow-hidden">
           <a
             data-contact-line
@@ -34,14 +34,13 @@ export function Contact() {
             Let&rsquo;s talk.
           </a>
         </div>
-        <p className="mt-6 text-lg opacity-80">{site.email}</p>
+        <p className="mt-6 text-lg text-muted-foreground">{site.email}</p>
         <div className="mt-12 flex flex-wrap gap-2">
           {site.links.map((l) => (
             <Button
               key={l.label}
               size="lg"
               variant="outline"
-              className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
               render={<a href={l.href} target="_blank" rel="noreferrer" />}
               nativeButton={false}
             >
@@ -50,7 +49,7 @@ export function Contact() {
           ))}
         </div>
       </div>
-      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs opacity-60">
+      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} {site.name}</span>
         <span>Built with shadcn/ui and GSAP</span>
       </footer>
