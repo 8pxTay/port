@@ -16,7 +16,7 @@ const SCALE = 1.62
 /** Resting position of the pattern, from Paper. */
 const OFFSET = { x: 0.61, y: -0.38 }
 /** How much bigger the gradient pattern gets while the pointer is over it. */
-const HOVER_SCALE = 1.6
+const HOVER_SCALE = 2.5
 /** How far the pattern travels with the cursor: 2 = one box width from edge to edge. */
 const FOLLOW = 2
 
