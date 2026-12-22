@@ -1,12 +1,8 @@
 import { useRef } from "react"
 import { ArrowDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { gsap, motion, SplitText, useGSAP } from "@/lib/gsap"
+import { FLICKER_DIM, gsap, motion, SplitText, useGSAP } from "@/lib/gsap"
 import { site } from "@/content/site"
-
-/** Headline colours: words flicker from the front page black to purple as you scroll. */
-const INK = "#0f0f0f"
-const PURPLE = "#7300FF"
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -22,7 +18,7 @@ export function Hero() {
           .from(split.words, { yPercent: 110, duration: 1.1, stagger: 0.06 })
           .from("[data-hero-fade]", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
 
-        // Highlight flicker: as soon as scrolling starts, the words flicker from black to purple one after
+        // Highlight flicker: as soon as scrolling starts, the words flicker out one after
         // another, in reading order, and the last one goes before the headline reaches the
         // header. Scrolling back up flickers them on again in reverse.
         const words = split.words
@@ -38,9 +34,7 @@ export function Hero() {
         const step = 1 / words.length
         words.forEach((word, i) => {
           const at = i * step * 0.85 + gsap.utils.random(0, step * 0.3)
-          // Hard switches (no blending), like a light flickering on: black, purple, black, … purple.
-          const d = step * 0.6
-          ;[PURPLE, INK, PURPLE, INK, PURPLE].forEach((color, k) => flicker.set(word, { color }, at + (d * k) / 4))
+          flicker.to(word, { keyframes: { opacity: [1, 0.4, 0.85, 0.3, FLICKER_DIM] }, duration: step * 0.6 }, at)
         })
         flicker.set({}, {}, 1)
 
