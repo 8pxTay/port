@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 const IMAGE = `${import.meta.env.BASE_URL}hero/portrait.webp`
 
 const SPEED = 2.51
-const SCALE = 1.93
+const SCALE = 0.5
 /** How much bigger the gradient pattern gets while the pointer is over it. */
 const HOVER_SCALE = 1.6
 /** How far the pattern drifts towards the cursor (fraction of the box). */
