@@ -13,6 +13,7 @@
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@gsap/react": "^2.1.2",
+    "@paper-design/shaders-react": "^0.0.84",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

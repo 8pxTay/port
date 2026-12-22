@@ -3,6 +3,7 @@ import { ArrowDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { gsap, motion, SplitText, useGSAP, wordFlicker } from "@/lib/gsap"
 import { site } from "@/content/site"
+import { HeroShader } from "@/components/hero-shader"
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -30,23 +31,35 @@ export function Hero() {
   )
 
   return (
-    <section ref={ref} id="top" className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-6 py-24">
+    <section
+      ref={ref}
+      id="top"
+      className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16"
+    >
+      <div>
+        <h1
+          data-hero-title
+          className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter text-balance sm:text-7xl lg:text-6xl xl:text-7xl"
+        >
+          {site.headline}
+        </h1>
 
-      <h1 data-hero-title className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter text-balance sm:text-7xl md:text-8xl">
-        {site.headline}
-      </h1>
+        <p data-hero-fade className="mt-8 max-w-xl text-lg text-muted-foreground text-pretty">
+          {site.intro}
+        </p>
 
-      <p data-hero-fade className="mt-8 max-w-xl text-lg text-muted-foreground text-pretty">
-        {site.intro}
-      </p>
+        <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-3">
+          <Button size="lg" render={<a href="#work" />} nativeButton={false}>
+            See selected work <ArrowDownIcon data-icon="inline-end" />
+          </Button>
+          <Button size="lg" variant="outline" render={<a href="#contact" />} nativeButton={false}>
+            Get in touch
+          </Button>
+        </div>
+      </div>
 
-      <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-3">
-        <Button size="lg" render={<a href="#work" />} nativeButton={false}>
-          See selected work <ArrowDownIcon data-icon="inline-end" />
-        </Button>
-        <Button size="lg" variant="outline" render={<a href="#contact" />} nativeButton={false}>
-          Get in touch
-        </Button>
+      <div data-hero-fade className="w-full max-w-[602px] justify-self-center lg:justify-self-end">
+        <HeroShader />
       </div>
     </section>
   )
