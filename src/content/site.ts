@@ -19,6 +19,8 @@ export type CaseStudy = {
   slug: string
   title: string
   client: string
+  /** Short name for the hover card on the front page; defaults to the first part of client. */
+  shortName?: string
   /** Leave empty if unknown; it is hidden when empty. */
   year?: string
   role: string
@@ -194,6 +196,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "telenor",
     title: "Bringing Telenor's new brand to web and apps",
     client: "Telenor Denmark",
+    shortName: "Telenor",
     role: "Lead digital designer",
     team: "UX designer, frontend developers and the agency ANTI",
     summary: "Turned a group-wide rebrand into a design system matched to the CMS.",

@@ -94,7 +94,7 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
         sideOffset={14}
         className="pointer-events-none w-auto px-3 py-1.5 font-medium"
       >
-        {study.client.split(" · ")[0]}
+        {study.shortName ?? study.client.split(" · ")[0]}
       </HoverCardContent>
     </HoverCard>
   )
