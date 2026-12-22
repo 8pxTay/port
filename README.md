@@ -10,6 +10,23 @@ Product & UI design portfolio. Vite + React + TypeScript, Tailwind CSS v4,
 All copy and case studies live in `src/content/site.ts`. Entries marked
 `PLACEHOLDER` (and case studies with `placeholder: true`) are guesses to replace.
 
+## Case study images
+
+Each case study opens in a scrolling modal with an image gallery at the bottom.
+Put image files in `public/cases/<slug>/` (for example `public/cases/clever/route.jpg`)
+and list them under `images` for that case study in `src/content/site.ts`:
+
+```ts
+images: [
+  { src: "route.jpg", alt: "Route planning screen", caption: "Suggested charging stops" },
+  { src: "filter.jpg", alt: "Map filter", wide: false },
+  { src: "live.jpg", alt: "Live activity", wide: false },
+],
+```
+
+Images are full width by default; two in a row with `wide: false` sit side by side.
+An entry without `src` shows a placeholder frame.
+
 ## Run locally
 
 ```sh

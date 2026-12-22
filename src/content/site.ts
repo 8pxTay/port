@@ -30,8 +30,18 @@ export type CaseStudy = {
   problem: string
   process: string[]
   outcome: { value: string; label: string }[]
+  /**
+   * Images shown at the bottom of the case study modal, in order.
+   * Put files in public/cases/<slug>/ and set src to the file name.
+   * Leave src empty to show a placeholder frame. wide: false puts two side by side.
+   */
+  images: { src?: string; alt: string; caption?: string; wide?: boolean }[]
   placeholder: boolean
 }
+
+// PLACEHOLDER frames until real image exports are added.
+const placeholderImages = (captions: string[]) =>
+  captions.map((caption, i) => ({ alt: caption, caption, wide: i === 0 }))
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -56,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "4,500", label: "routes planned every week" },
       { value: "33%", label: "of users have changed their system font size" },
     ],
+    images: placeholderImages(["Route planning with suggested charging stops", "Fast-charge quick filter on the map", "Live activity during a charging session"]),
     placeholder: false,
   },
   {
@@ -80,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "450k", label: "active users, Denmark's #2 music app" },
       { value: "3.8 → 4.4", label: "Google Play rating (App Store 3.9 → 4.2)" },
     ],
+    images: placeholderImages(["YouSee and Telmore from one design system", "Light and dark mode", "Apple Watch remote"]),
     placeholder: false,
   },
   {
@@ -100,6 +112,7 @@ export const caseStudies: CaseStudy[] = [
       "Built a new website on the updated system as a base for future work.",
     ],
     outcome: [],
+    images: placeholderImages(["New front page", "Design system in Figma and Storybook", "Redesigned modules"]),
     placeholder: false,
   },
   {
@@ -120,6 +133,7 @@ export const caseStudies: CaseStudy[] = [
       "Owned the look and feel of the digital products, helped hire designers and mentored a design student.",
     ],
     outcome: [],
+    images: placeholderImages(["Product page", "Navigation on desktop and mobile", "CMS blocks in the Figma design system"]),
     placeholder: false,
   },
 ]

@@ -78,45 +78,55 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
         </div>
       </DialogTrigger>
 
-      <DialogContent className="block max-h-[90svh] overflow-y-auto p-0 sm:max-w-3xl">
-        <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
-        <div className="grid gap-6 p-6 sm:p-8">
-          <DialogHeader>
-            <div className="flex flex-wrap gap-1.5">
-              {study.tags.map((t) => (
-                <Badge key={t} variant="secondary">{t}</Badge>
-              ))}
-            </div>
-            <DialogTitle className="mt-2 text-2xl font-semibold tracking-tight">{study.title}</DialogTitle>
-            <DialogDescription>
-              {study.role} · {[study.client, study.year].filter(Boolean).join(" · ")}
-            </DialogDescription>
-          </DialogHeader>
-
-          {study.outcome.length > 0 && (
-          <div className="grid grid-cols-2 gap-4">
-            {study.outcome.map((o) => (
-              <div key={o.label} className="rounded-xl bg-muted p-4">
-                <div className="text-3xl font-semibold tracking-tight">{o.value}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{o.label}</div>
+      <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-4xl">
+        {/* The inner div scrolls, so the close button stays pinned to the top corner. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
+          <div className="grid gap-8 p-6 sm:p-10">
+            <DialogHeader>
+              <div className="flex flex-wrap gap-1.5">
+                {study.tags.map((t) => (
+                  <Badge key={t} variant="secondary">{t}</Badge>
+                ))}
               </div>
-            ))}
-          </div>
-          )}
+              <DialogTitle className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{study.title}</DialogTitle>
+              <DialogDescription>
+                {study.role} · {[study.client, study.year].filter(Boolean).join(" · ")}
+              </DialogDescription>
+            </DialogHeader>
 
-          <Separator />
+            {study.outcome.length > 0 && (
+              <div className="grid grid-cols-2 gap-4">
+                {study.outcome.map((o) => (
+                  <div key={o.label} className="rounded-xl bg-muted p-4">
+                    <div className="text-3xl font-semibold tracking-tight">{o.value}</div>
+                    <div className="mt-1 text-sm text-muted-foreground">{o.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
-          <div className="grid gap-6 text-base sm:grid-cols-[10rem_1fr]">
-            <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
-            <p className="text-pretty">{study.team}</p>
-            <h4 className="text-sm font-medium text-muted-foreground">The problem</h4>
-            <p className="text-pretty">{study.problem}</p>
-            <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
-            <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
-              {study.process.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            <Separator />
+
+            <div className="grid gap-6 text-base sm:grid-cols-[10rem_1fr]">
+              <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
+              <p className="text-pretty">{study.team}</p>
+              <h4 className="text-sm font-medium text-muted-foreground">The problem</h4>
+              <p className="text-pretty">{study.problem}</p>
+              <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
+              <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
+                {study.process.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            {study.images.length > 0 && (
+              <>
+                <Separator />
+                <Gallery study={study} />
+              </>
+            )}
           </div>
         </div>
       </DialogContent>
@@ -141,6 +151,36 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
           </Badge>
         )}
       </div>
+    </div>
+  )
+}
+
+/** Image files go in public/cases/<slug>/ and are listed in site.ts. */
+function Gallery({ study }: { study: CaseStudy }) {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2">
+      {study.images.map((img, i) => (
+        <figure key={i} className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
+          {img.src ? (
+            <img
+              src={`${import.meta.env.BASE_URL}cases/${study.slug}/${img.src}`}
+              alt={img.alt}
+              loading="lazy"
+              className="w-full rounded-xl bg-muted"
+            />
+          ) : (
+            <div
+              className={cn(
+                "flex aspect-[16/10] items-center justify-center rounded-xl bg-gradient-to-br opacity-60",
+                study.cover,
+              )}
+            >
+              <span className="rounded-full bg-white/70 px-3 py-1 text-xs text-black/70">Image placeholder</span>
+            </div>
+          )}
+          {img.caption && <figcaption className="text-sm text-muted-foreground">{img.caption}</figcaption>}
+        </figure>
+      ))}
     </div>
   )
 }
