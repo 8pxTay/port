@@ -176,7 +176,7 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
   return (
     <DialogContent className="flex h-[calc(100svh-1rem)] w-[calc(100vw-1rem)] max-w-none flex-col overflow-hidden rounded-2xl bg-background p-0 ring-0 sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] sm:max-w-none">
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <article className="mx-auto grid w-full max-w-[600px] gap-28 px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
+        <article className="mx-auto grid w-full max-w-[1106px] gap-28 px-5 pt-20 pb-40 sm:gap-40 sm:pt-28">
           <header className="grid gap-12">
             <div className="grid justify-items-center gap-1 text-center text-sm">
               <DialogTitle className="text-sm font-medium">{study.title}</DialogTitle>
@@ -234,7 +234,7 @@ function FullscreenModal({ study }: { study: CaseStudy }) {
 /** Small, narrow text block used by the full-screen layout. */
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-[340px] gap-4 text-[13px] leading-relaxed text-pretty text-foreground/80">
+    <div className="mx-auto grid w-full max-w-[440px] gap-4 text-[14px] leading-relaxed text-pretty text-foreground/80">
       {children}
     </div>
   )
