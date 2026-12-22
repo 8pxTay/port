@@ -1,6 +1,5 @@
 import { useRef } from "react"
 import { ArrowDownIcon } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { gsap, motion, SplitText, useGSAP } from "@/lib/gsap"
 import { site } from "@/content/site"
@@ -23,13 +22,6 @@ export function Hero() {
 
   return (
     <section ref={ref} id="top" className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-6 py-24">
-      <div data-hero-fade className="mb-8 flex items-center gap-2">
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-        </span>
-        <span className="text-sm text-muted-foreground">{site.availability}</span>
-      </div>
 
       <h1 data-hero-title className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tighter text-balance sm:text-7xl md:text-8xl">
         {site.headline}
@@ -46,7 +38,6 @@ export function Hero() {
         <Button size="lg" variant="outline" render={<a href="#contact" />} nativeButton={false}>
           Get in touch
         </Button>
-        <Badge variant="secondary" className="ml-1">{site.location}</Badge>
       </div>
     </section>
   )
