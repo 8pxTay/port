@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { ArrowDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { gsap, motion, SplitText, useGSAP, wordFlicker } from "@/lib/gsap"
+import { FLICKER_DIM, gsap, motion, SplitText, useGSAP } from "@/lib/gsap"
 import { site } from "@/content/site"
 
 export function Hero() {
@@ -18,10 +18,25 @@ export function Hero() {
           .from(split.words, { yPercent: 110, duration: 1.1, stagger: 0.06 })
           .from("[data-hero-fade]", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
 
-        // Highlight flicker: each word is lit while it sits in the middle of the screen
-        // and flickers out as it scrolls towards the top (and back on when scrolling up).
-        // A small random offset per word staggers them, so a line never fades as one block.
-        wordFlicker(split.words)
+        // Highlight flicker: as soon as scrolling starts, the words flicker out one after
+        // another, in reading order, and the last one goes before the headline reaches the
+        // header. Scrolling back up flickers them on again in reverse.
+        const words = split.words
+        const flicker = gsap.timeline({
+          scrollTrigger: {
+            trigger: "[data-hero-title]",
+            start: 0, // begins at the very first scroll
+            end: "bottom top+=96", // last word is out before the header's fade zone
+            scrub: 0.3,
+          },
+          defaults: { easeEach: "steps(1)", ease: "none" },
+        })
+        const step = 1 / words.length
+        words.forEach((word, i) => {
+          const at = i * step * 0.85 + gsap.utils.random(0, step * 0.3)
+          flicker.to(word, { keyframes: { opacity: [1, 0.4, 0.85, 0.3, FLICKER_DIM] }, duration: step * 0.6 }, at)
+        })
+        flicker.set({}, {}, 1)
 
         return () => split.revert()
       })
