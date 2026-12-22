@@ -289,7 +289,15 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
       className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}
       style={img ? { backgroundColor: img.bg } : undefined}
     >
-      {img ? (
+      {img?.photo ? (
+        // A full-bleed photo that fills the card, cropped from the given position.
+        <img
+          src={asset(study.slug, img.src)}
+          alt=""
+          style={{ objectPosition: img.position ?? "50% 50%" }}
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+        />
+      ) : img ? (
         <img
           src={asset(study.slug, img.src)}
           alt=""
