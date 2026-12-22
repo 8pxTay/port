@@ -128,9 +128,9 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
             {study.sections?.map((section) => (
               <section key={section.heading} className="grid gap-6">
                 <Separator />
-                <div className="grid gap-3 text-base sm:grid-cols-[10rem_1fr] sm:gap-6">
-                  <h4 className="text-lg font-semibold tracking-tight sm:text-base">{section.heading}</h4>
-                  <div className="grid gap-3">
+                <div className="grid gap-4">
+                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{section.heading}</h3>
+                  <div className="grid max-w-3xl gap-3 text-base">
                     {section.body.map((para) => (
                       <p key={para} className="text-pretty">{para}</p>
                     ))}
@@ -173,17 +173,6 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
             study.cover,
           )}
         />
-      )}
-      {/* Gradient covers get the summary as a caption; image covers stay clean. */}
-      {!img && (
-        <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
-          <span className="text-sm font-medium text-black/70">{study.summary}</span>
-          {study.placeholder && (
-            <Badge variant="outline" className="shrink-0 border-black/20 bg-white/60 text-black/70">
-              Placeholder
-            </Badge>
-          )}
-        </div>
       )}
     </div>
   )
