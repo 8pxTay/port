@@ -35,8 +35,21 @@ export type CaseStudy = {
    * Put files in public/cases/<slug>/ and set src to the file name.
    * Leave src empty to show a placeholder frame. wide: false puts two side by side.
    */
-  images: { src?: string; alt: string; caption?: string; wide?: boolean }[]
+  images: CaseImage[]
+  /** Optional chapters, each with its own text and images, shown before the gallery. */
+  sections?: { heading: string; body: string[]; images: CaseImage[] }[]
   placeholder: boolean
+}
+
+export type CaseImage = {
+  /** File name inside public/cases/<slug>/. */
+  src?: string
+  alt: string
+  caption?: string
+  /** false = half width, so two sit side by side. */
+  wide?: boolean
+  /** true = file not added yet; shows a frame saying which file to add. */
+  pending?: boolean
 }
 
 // PLACEHOLDER frames until real image exports are added.
@@ -46,27 +59,70 @@ const placeholderImages = (captions: string[]) =>
 export const caseStudies: CaseStudy[] = [
   {
     slug: "clever",
-    title: "Planning EV charging stops for trips into the unknown",
+    title: "Making EV charging on the road effortless",
     client: "Clever",
     role: "Senior product designer",
-    team: "UX designer, iOS, Android and backend developers",
-    summary: "Route planning, fast-charge filters and a shorter charging flow for Clever's app.",
-    tags: ["iOS", "Android", "Accessibility", "Design system"],
+    team: "Product owners, a UX designer, and iOS, Android and backend developers",
+    summary:
+      "Search, map, filters, route planning, charging and the design system behind Clever's apps.",
+    tags: ["iOS", "Android", "CarPlay & Android Auto", "Accessibility", "Design system"],
     cover: "from-lime-200 via-emerald-200 to-teal-200",
     problem:
-      "Drivers struggle to find relevant chargers when travelling somewhere new, and many cars can't plan charging stops on their own.",
-    process: [
-      "Designed route planning that suggests charging stops along the way.",
-      "Added a map quick-filter and a brand mark for fast-charging stations.",
-      "Rebuilt the charging flow on iOS and Android with fewer steps, with live activities for active sessions.",
-      "Worked towards the European Accessibility Act, including full dynamic type support.",
-      "Kept Figma components in step with code components on both platforms.",
-    ],
+      "Clever wants charging on the road to be as effortless as possible. In a cross-functional team I design the customer-facing interfaces for mobile and in-car use, from search and map, CarPlay and Android Auto to filtering, route planning and quick session starts. I also own and maintain the design system together with the developers.",
+    process: [],
     outcome: [
-      { value: "4,500", label: "routes planned every week" },
+      { value: "4,500", label: "routes planned every week, 2,500 shared to Google or Apple Maps" },
       { value: "33%", label: "of users have changed their system font size" },
     ],
-    images: placeholderImages(["Route planning with suggested charging stops", "Fast-charge quick filter on the map", "Live activity during a charging session"]),
+    sections: [
+      {
+        heading: "Route planning",
+        body: [
+          "Drivers often struggle to find relevant chargers on a trip, especially somewhere new, and many cars can't plan charging stops on their own.",
+          "We built suggested charging stops, which recommends relevant stops along the route. Every week people create 4,500 routes and share 2,500 of them to Google or Apple Maps.",
+        ],
+        images: [{ src: "route.jpg", alt: "Route planning with suggested charging stops", pending: true }],
+      },
+      {
+        heading: "Better overview and filtering",
+        body: [
+          "A quick filter on the map shows only fast-charging points. Fast-charging stations also get a brand mark, so the map signals a higher level of service, such as a Clever Café or restrooms.",
+        ],
+        images: [{ src: "map.jpg", alt: "Map with fast-charging filter and brand marks", pending: true }],
+      },
+      {
+        heading: "Accessibility",
+        body: [
+          "We made sure the app meets the European Accessibility Act, so it can be used regardless of disability, and aimed past compliance to make it better for everyone.",
+          "33% of our users have changed their system font size, so supporting text scaling was an obvious choice. The supported features are listed in the App Store.",
+        ],
+        images: [{ src: "acc.jpg", alt: "The app with large dynamic type", pending: true }],
+      },
+      {
+        heading: "Improved charging experience",
+        body: [
+          "The old charging flow dated from when EVs were new and had too many steps. We rebuilt it from scratch on Android and iOS.",
+          "Now you pick an outlet and start, or use the camera scanner. Active sessions show as a live activity on both platforms.",
+        ],
+        images: [
+          { src: "swipetostart.jpg", alt: "Swipe to start a charging session", wide: false, pending: true },
+          { src: "liveactivity.jpg", alt: "Charging session as a live activity", wide: false, pending: true },
+        ],
+      },
+      {
+        heading: "Design system",
+        body: [
+          "We invest in a shared design system to keep the product consistent and make life easier for users and everyone who contributes.",
+          "Every Figma component and token is available in code on Android and iOS. Dynamic type is built in, and components and patterns are split by platform where conventions differ.",
+        ],
+        images: [
+          { src: "typo.jpg", alt: "Typography and dynamic type scale", pending: true },
+          { src: "lists.jpg", alt: "List components", wide: false, pending: true },
+          { src: "buttons.jpg", alt: "Button components", wide: false, pending: true },
+        ],
+      },
+    ],
+    images: [],
     placeholder: false,
   },
   {

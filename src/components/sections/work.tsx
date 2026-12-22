@@ -12,7 +12,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { gsap, motion, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
-import { caseStudies, type CaseStudy } from "@/content/site"
+import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 
 export function Work() {
   const ref = useRef<HTMLElement>(null)
@@ -111,20 +111,39 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
             <div className="grid gap-6 text-base sm:grid-cols-[10rem_1fr]">
               <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
               <p className="text-pretty">{study.team}</p>
-              <h4 className="text-sm font-medium text-muted-foreground">The problem</h4>
+              <h4 className="text-sm font-medium text-muted-foreground">Context</h4>
               <p className="text-pretty">{study.problem}</p>
-              <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
-              <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
-                {study.process.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
+              {study.process.length > 0 && (
+                <>
+                  <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
+                  <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
+                    {study.process.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </>
+              )}
             </div>
+
+            {study.sections?.map((section) => (
+              <section key={section.heading} className="grid gap-6">
+                <Separator />
+                <div className="grid gap-3 text-base sm:grid-cols-[10rem_1fr] sm:gap-6">
+                  <h4 className="text-lg font-semibold tracking-tight sm:text-base">{section.heading}</h4>
+                  <div className="grid gap-3">
+                    {section.body.map((para) => (
+                      <p key={para} className="text-pretty">{para}</p>
+                    ))}
+                  </div>
+                </div>
+                {section.images.length > 0 && <Gallery study={study} images={section.images} />}
+              </section>
+            ))}
 
             {study.images.length > 0 && (
               <>
                 <Separator />
-                <Gallery study={study} />
+                <Gallery study={study} images={study.images} />
               </>
             )}
           </div>
@@ -156,12 +175,12 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
 }
 
 /** Image files go in public/cases/<slug>/ and are listed in site.ts. */
-function Gallery({ study }: { study: CaseStudy }) {
+function Gallery({ study, images }: { study: CaseStudy; images: CaseImage[] }) {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
-      {study.images.map((img, i) => (
+      {images.map((img, i) => (
         <figure key={i} className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
-          {img.src ? (
+          {img.src && !img.pending ? (
             <img
               src={`${import.meta.env.BASE_URL}cases/${study.slug}/${img.src}`}
               alt={img.alt}
@@ -175,7 +194,9 @@ function Gallery({ study }: { study: CaseStudy }) {
                 study.cover,
               )}
             >
-              <span className="rounded-full bg-white/70 px-3 py-1 text-xs text-black/70">Image placeholder</span>
+              <span className="rounded-full bg-white/70 px-3 py-1 text-xs text-black/70">
+                {img.src ? `Add cases/${study.slug}/${img.src}` : "Image placeholder"}
+              </span>
             </div>
           )}
           {img.caption && <figcaption className="text-sm text-muted-foreground">{img.caption}</figcaption>}
