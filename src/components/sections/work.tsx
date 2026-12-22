@@ -213,7 +213,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
           <header className="grid gap-12">
             <div className="mx-auto grid w-full max-w-[553px] justify-items-center gap-2 text-center text-sm">
               <DialogTitle className="text-3xl font-bold tracking-tight text-balance text-black sm:text-4xl">{study.title}</DialogTitle>
-              <DialogDescription className="order-first text-sm text-[#737373]">
+              <DialogDescription className="order-first text-sm text-[#595959]">
                 {[study.client, study.year].filter(Boolean).join(" · ")}
               </DialogDescription>
             </div>
@@ -268,7 +268,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
 /** Small, narrow text block used by the full-screen layout. */
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div data-prose data-appear className="mx-auto grid w-full max-w-[553px] gap-4 text-[15px] leading-relaxed text-pretty text-[#737373]">
+    <div data-prose data-appear className="mx-auto grid w-full max-w-[553px] gap-4 text-[15px] leading-relaxed text-pretty text-[#595959]">
       {children}
     </div>
   )
