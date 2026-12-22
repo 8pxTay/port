@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/separator"
 import { gsap, motion, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
+import { MODAL_LAYOUT } from "@/content/config"
 
 export function Work() {
   const ref = useRef<HTMLElement>(null)
@@ -78,78 +79,174 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
         </div>
       </DialogTrigger>
 
-      <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-[1106px]">
-        {/* The inner div scrolls, so the close button stays pinned to the top corner. */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
-          <div className="grid gap-8 p-6 sm:p-10">
-            <DialogHeader>
-              <div className="flex flex-wrap gap-1.5">
+      {MODAL_LAYOUT === "fullscreen" ? <FullscreenModal study={study} /> : <ClassicModal study={study} />}
+    </Dialog>
+  )
+}
+
+/** The original centred modal (max 1106px wide). */
+function ClassicModal({ study }: { study: CaseStudy }) {
+  return (
+        <DialogContent className="flex h-[92svh] flex-col overflow-hidden p-0 sm:h-[90svh] sm:max-w-[1106px]">
+          {/* The inner div scrolls, so the close button stays pinned to the top corner. */}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <Cover study={study} className="aspect-[21/9] shrink-0 rounded-none" />
+            <div className="grid gap-8 p-6 sm:p-10">
+              <DialogHeader>
+                <div className="flex flex-wrap gap-1.5">
+                  {study.tags.map((t) => (
+                    <Badge key={t} variant="secondary">{t}</Badge>
+                  ))}
+                </div>
+                <DialogTitle className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{study.title}</DialogTitle>
+                <DialogDescription>
+                  {study.role} · {[study.client, study.year].filter(Boolean).join(" · ")}
+                </DialogDescription>
+              </DialogHeader>
+
+              {study.outcome.length > 0 && (
+                <div className="grid grid-cols-2 gap-4">
+                  {study.outcome.map((o) => (
+                    <div key={o.label} className="rounded-xl bg-muted p-4">
+                      <div className="text-3xl font-semibold tracking-tight">{o.value}</div>
+                      <div className="mt-1 text-sm text-muted-foreground">{o.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <Separator />
+
+              <div className="grid gap-6 text-base sm:grid-cols-[16rem_1fr]">
+                <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
+                <p className="text-pretty">{study.team}</p>
+                <h4 className="text-sm font-medium text-muted-foreground">Context</h4>
+                <p className="text-pretty">{study.problem}</p>
+                {study.process.length > 0 && (
+                  <>
+                    <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
+                    <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
+                      {study.process.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </div>
+
+              {study.sections?.map((section) => (
+                <section key={section.heading} className="grid gap-6">
+                  <Separator />
+                  <div className="grid gap-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+                    <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">{section.heading}</h3>
+                    <div className="grid gap-3 text-base sm:pt-1.5">
+                      {section.body.map((para) => (
+                        <p key={para} className="text-pretty">{para}</p>
+                      ))}
+                    </div>
+                  </div>
+                  {section.images.length > 0 && <Gallery study={study} images={section.images} />}
+                </section>
+              ))}
+
+              {study.images.length > 0 && (
+                <>
+                  <Separator />
+                  <Gallery study={study} images={study.images} />
+                </>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+  )
+}
+
+/**
+ * Experimental near full-screen modal: an editorial layout where each chapter's
+ * text sits in a narrow column that stays in view while its images scroll past.
+ */
+function FullscreenModal({ study }: { study: CaseStudy }) {
+  return (
+    <DialogContent className="flex h-[calc(100svh-1rem)] w-[calc(100vw-1rem)] max-w-none flex-col overflow-hidden rounded-2xl p-0 sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] sm:max-w-none">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <Cover study={study} className="h-[45svh] shrink-0 rounded-none sm:h-[70svh]" />
+
+        <div className="mx-auto grid max-w-[1600px] gap-16 px-6 py-12 sm:px-10 sm:py-16 lg:gap-28 lg:px-16 lg:py-24">
+          <header className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <DialogTitle className="text-4xl leading-[1.05] font-semibold tracking-tighter text-balance sm:text-5xl lg:text-6xl">
+                {study.title}
+              </DialogTitle>
+              <div className="mt-6 flex flex-wrap gap-1.5">
                 {study.tags.map((t) => (
                   <Badge key={t} variant="secondary">{t}</Badge>
                 ))}
               </div>
-              <DialogTitle className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{study.title}</DialogTitle>
-              <DialogDescription>
-                {study.role} · {[study.client, study.year].filter(Boolean).join(" · ")}
+            </div>
+            <div className="grid content-start gap-8 lg:col-span-6 lg:col-start-7">
+              <DialogDescription className="text-lg leading-relaxed text-pretty text-foreground sm:text-xl">
+                {study.problem}
               </DialogDescription>
-            </DialogHeader>
-
-            {study.outcome.length > 0 && (
-              <div className="grid grid-cols-2 gap-4">
-                {study.outcome.map((o) => (
-                  <div key={o.label} className="rounded-xl bg-muted p-4">
-                    <div className="text-3xl font-semibold tracking-tight">{o.value}</div>
-                    <div className="mt-1 text-sm text-muted-foreground">{o.label}</div>
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
+                {[
+                  ["Role", study.role],
+                  ["Client", study.client],
+                  ["Team", study.team],
+                  ...(study.year ? [["Year", study.year]] : []),
+                ].map(([k, v]) => (
+                  <div key={k} className={cn(k === "Team" && "col-span-2 sm:col-span-1")}>
+                    <dt className="text-muted-foreground">{k}</dt>
+                    <dd className="mt-1 text-pretty">{v}</dd>
                   </div>
                 ))}
-              </div>
-            )}
-
-            <Separator />
-
-            <div className="grid gap-6 text-base sm:grid-cols-[16rem_1fr]">
-              <h4 className="text-sm font-medium text-muted-foreground">Team</h4>
-              <p className="text-pretty">{study.team}</p>
-              <h4 className="text-sm font-medium text-muted-foreground">Context</h4>
-              <p className="text-pretty">{study.problem}</p>
+              </dl>
+              {study.outcome.length > 0 && (
+                <div className="grid grid-cols-2 gap-4">
+                  {study.outcome.map((o) => (
+                    <div key={o.label} className="border-t pt-4">
+                      <div className="text-4xl font-semibold tracking-tight">{o.value}</div>
+                      <div className="mt-1 text-sm text-muted-foreground">{o.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
               {study.process.length > 0 && (
-                <>
-                  <h4 className="text-sm font-medium text-muted-foreground">What I did</h4>
-                  <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
-                    {study.process.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                </>
+                <ol className="grid list-decimal gap-2 pl-5 text-base marker:text-muted-foreground">
+                  {study.process.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
               )}
             </div>
+          </header>
 
-            {study.sections?.map((section) => (
-              <section key={section.heading} className="grid gap-6">
-                <Separator />
-                <div className="grid gap-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
-                  <h3 className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">{section.heading}</h3>
-                  <div className="grid gap-3 text-base sm:pt-1.5">
-                    {section.body.map((para) => (
-                      <p key={para} className="text-pretty">{para}</p>
-                    ))}
-                  </div>
+          {study.sections?.map((section, i) => (
+            <section key={section.heading} className="grid gap-8 border-t pt-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <div className="grid gap-4 lg:sticky lg:top-10">
+                  <span className="text-sm text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-3xl leading-tight font-semibold tracking-tight text-balance">{section.heading}</h3>
+                  {section.body.map((para) => (
+                    <p key={para} className="text-base text-pretty text-muted-foreground">{para}</p>
+                  ))}
                 </div>
-                {section.images.length > 0 && <Gallery study={study} images={section.images} />}
-              </section>
-            ))}
+              </div>
+              {section.images.length > 0 && (
+                <div className="lg:col-span-8">
+                  <Gallery study={study} images={section.images} />
+                </div>
+              )}
+            </section>
+          ))}
 
-            {study.images.length > 0 && (
-              <>
-                <Separator />
-                <Gallery study={study} images={study.images} />
-              </>
-            )}
-          </div>
+          {study.images.length > 0 && (
+            <section className="border-t pt-10">
+              <Gallery study={study} images={study.images} />
+            </section>
+          )}
         </div>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </DialogContent>
   )
 }
 
