@@ -333,7 +333,7 @@ function Gallery({
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       {images.map((img, i) => (
-        <figure key={i} data-appear className={cn("grid gap-2", img.wide !== false && "sm:col-span-2")}>
+        <figure key={i} data-appear className={cn("grid gap-2", img.wide !== false && "sm:col-span-2", img.wide === false && "sm:h-full")}>
           {img.src && !img.pending && img.src.endsWith(".mp4") ? (
             <Clip
               src={asset(study.slug, img.src)}
@@ -345,7 +345,8 @@ function Gallery({
               src={asset(study.slug, img.src)}
               alt={img.alt}
               loading="lazy"
-              className="w-full rounded-xl bg-muted"
+              // Half-width images in a pair fill the row height, cropping the sides, so both match.
+              className={cn("w-full rounded-xl bg-muted", img.wide === false && "sm:h-full sm:object-cover")}
             />
           ) : (
             <div
