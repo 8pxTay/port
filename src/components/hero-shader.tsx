@@ -39,7 +39,8 @@ export function HeroShader({ className }: { className?: string }) {
         noise={0.9}
         shape="corners"
         frame={30861458.008803584}
-        colors={["#7300FF", "#EBA8FF", "#00BFFF", "#4761BC"]}
+        // Greyscale versions of Paper's #7300FF, #EBA8FF, #00BFFF, #4761BC (same brightness).
+        colors={["#3F3F3F", "#C6C6C6", "#8D8D8D", "#646464"]}
         colorBack="#00000000"
         className="absolute inset-0 size-full opacity-70 mix-blend-screen"
         style={{ backgroundColor: "#000000" }}
