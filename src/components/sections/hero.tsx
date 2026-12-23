@@ -17,7 +17,8 @@ export function Hero() {
         gsap
           .timeline({ defaults: { ease: "expo.out" } })
           .from(split.words, { yPercent: 110, duration: 1.1, stagger: 0.06 })
-          .from("[data-hero-fade]", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
+          // Intro text and buttons come in together with the headline.
+          .from("[data-hero-fade]", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 0)
           // The portrait uses the same appear as the case cards: rise 60px and fade in.
           .fromTo(
             "[data-hero-appear]",
