@@ -95,7 +95,7 @@ function ScrambleName() {
   }
   useGSAP(() => play(), { scope: ref })
   return (
-    <a ref={ref} href="#top" onPointerEnter={play} className="relative text-sm font-semibold tracking-tight">
+    <a ref={ref} data-header-name href="#top" onPointerEnter={play} className="relative text-sm font-semibold tracking-tight">
       <span aria-hidden className="invisible">{site.name}</span>
       <span data-scramble aria-hidden className="absolute inset-0 whitespace-nowrap">
         {site.name}

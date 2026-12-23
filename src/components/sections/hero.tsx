@@ -52,10 +52,13 @@ export function Hero() {
         const portrait = document.querySelector<HTMLElement>("[data-hero-portrait]")
         const avatar = document.querySelector<HTMLElement>("[data-header-avatar]")
         if (portrait && avatar) {
-          // The avatar's size, read before it's collapsed: the name only makes room near the end.
+          // The avatar keeps its full size (so it's never squeezed or clipped); instead the name
+          // starts shifted left over the avatar's slot and only slides into place near the end.
           const AVATAR = avatar.offsetWidth
           const GAP = parseFloat(getComputedStyle(avatar).marginRight)
-          gsap.set(avatar, { autoAlpha: 0, width: 0, marginRight: 0 })
+          const name = document.querySelector<HTMLElement>("[data-header-name]")
+          gsap.set(avatar, { autoAlpha: 0 })
+          if (name) gsap.set(name, { x: -(AVATAR + GAP) })
           // Scroll distance over which the morph plays: until the portrait's top would reach the top.
           // Measure the untransformed parent, so the numbers don't depend on the morph itself.
           // offsetTop/offsetLeft ignore transforms, so the intro's slide-in doesn't skew this.
@@ -94,7 +97,7 @@ export function Hero() {
               0,
             )
             // Near the end, the name slides right to make room for the avatar.
-            .to(avatar, { width: AVATAR, marginRight: GAP, duration: 0.2, ease: "power2.out" }, 0.76)
+            .to(name, { x: 0, duration: 0.2, ease: "power2.out" }, 0.76)
             .to(portrait, { autoAlpha: 0, duration: 0.04 }, 0.96)
             .to(avatar, { autoAlpha: 1, duration: 0.04 }, 0.96)
         }
