@@ -50,8 +50,8 @@ export function Contact() {
         </div>
       </div>
       <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-muted-foreground">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>Built with shadcn/ui and GSAP</span>
+        <span>© 2026</span>
+        <span>{site.name}</span>
       </footer>
     </section>
   )
