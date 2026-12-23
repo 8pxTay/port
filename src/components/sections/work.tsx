@@ -50,9 +50,10 @@ export function Work() {
           A few projects I am proud of. Open one for the short story.
         </p>
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* The latest case (first) runs full width; the rest sit three across below it. */}
+      <div className="grid gap-6 md:grid-cols-3">
         {caseStudies.map((study, i) => (
-          <CaseStudyCard key={study.slug} study={study} wide={i === 0 || (i === caseStudies.length - 1 && caseStudies.length % 2 === 0)} />
+          <CaseStudyCard key={study.slug} study={study} wide={i === 0} />
         ))}
       </div>
     </section>
@@ -107,10 +108,10 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
         data-work-card
         className={cn(
           "group/tile flex cursor-pointer flex-col gap-4 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-          wide && "md:col-span-2",
+          wide && "md:col-span-3",
         )}
       >
-        <CoverHoverCard study={study} className={cn("aspect-[4/3]", wide && "md:aspect-[21/9]")} />
+        <CoverHoverCard study={study} className={cn("aspect-[4/3]", wide && "md:aspect-[16/10]")} />
         <div className="flex items-start justify-between gap-4 px-1">
           <div>
             <h3 className="text-lg font-medium leading-snug tracking-tight">{study.title}</h3>
