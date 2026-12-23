@@ -39,6 +39,41 @@ export function Hero() {
         })
         flicker.set({}, {}, 1)
 
+        // Portrait morph: as you scroll, the portrait shrinks and travels up into the small
+        // avatar next to the name in the header, rounding into a circle, then hands over to it.
+        const portrait = document.querySelector<HTMLElement>("[data-hero-portrait]")
+        const avatar = document.querySelector<HTMLElement>("[data-header-avatar]")
+        if (portrait && avatar) {
+          gsap.set(avatar, { autoAlpha: 0 })
+          // Scroll distance over which the morph plays: until the portrait's top would reach the top.
+          // Measure the untransformed parent, so the numbers don't depend on the morph itself.
+          const box = () => portrait.parentElement!.getBoundingClientRect()
+          const boxTop = () => box().top + window.scrollY
+          // Play over at least 60% of a screen of scrolling, so it never feels abrupt.
+          const travel = () => Math.max(boxTop(), window.innerHeight * 0.6)
+          const morph = gsap.timeline({
+            scrollTrigger: { start: 0, end: () => Math.max(1, travel()), scrub: 0.4, invalidateOnRefresh: true },
+            defaults: { ease: "none" },
+          })
+          morph
+            .fromTo(
+              portrait,
+              { x: 0, y: 0, scale: 1, clipPath: () => "inset(0px round 16px)" },
+              {
+                // Land the portrait's top-left on the avatar, sized to it. At the end of the morph
+                // the page has scrolled by travel(), so the portrait's own top is at boxTop() - travel().
+                x: () => avatar.getBoundingClientRect().left - box().left,
+                y: () => avatar.getBoundingClientRect().top - (boxTop() - travel()),
+                scale: () => avatar.offsetWidth / portrait.offsetWidth,
+                clipPath: () => `inset(0px round ${portrait.offsetWidth / 2}px)`,
+                duration: 1,
+              },
+              0,
+            )
+            .to(portrait, { autoAlpha: 0, duration: 0.04 }, 0.96)
+            .to(avatar, { autoAlpha: 1, duration: 0.04 }, 0.96)
+        }
+
         return () => split.revert()
       })
     },
@@ -67,7 +102,9 @@ export function Hero() {
       </div>
 
       <div data-hero-fade className="w-full">
-        <HeroShader />
+        <div data-hero-portrait className="relative z-50 origin-top-left will-change-transform">
+          <HeroShader />
+        </div>
       </div>
     </section>
   )

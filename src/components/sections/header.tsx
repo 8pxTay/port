@@ -53,7 +53,16 @@ export function Header() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-transparent" />
       </div>
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <ScrambleName />
+        <div className="flex items-center gap-2">
+          {/* The hero portrait morphs into this avatar on scroll (see hero.tsx). */}
+          <img
+            data-header-avatar
+            src={`${import.meta.env.BASE_URL}hero/portrait.webp`}
+            alt=""
+            className="size-7 rounded-full object-cover grayscale"
+          />
+          <ScrambleName />
+        </div>
         <nav className="flex items-center gap-1">
           {nav.map((item) => (
             <Button key={item.href} variant="ghost" size="lg" render={<a href={item.href} />} nativeButton={false}>
