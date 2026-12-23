@@ -55,12 +55,14 @@ export function Header() {
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <div className="flex items-center">
           {/* The hero portrait morphs into this avatar on scroll (see hero.tsx). */}
-          <img
-            data-header-avatar
-            src={`${import.meta.env.BASE_URL}hero/portrait.webp`}
-            alt=""
-            className="mr-2 size-7 shrink-0 rounded-full object-cover grayscale"
-          />
+          <a href="#top" aria-label={`${site.name}, back to top`} className="shrink-0 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <img
+              data-header-avatar
+              src={`${import.meta.env.BASE_URL}hero/portrait.webp`}
+              alt=""
+              className="mr-2 size-7 shrink-0 rounded-full object-cover grayscale"
+            />
+          </a>
           <ScrambleName />
         </div>
         <nav className="flex items-center gap-1">
