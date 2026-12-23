@@ -1,6 +1,5 @@
 import { useRef } from "react"
 import { gsap, motion, useGSAP } from "@/lib/gsap"
-import { HeroShader } from "@/components/hero-shader"
 
 export function About() {
   const ref = useRef<HTMLElement>(null)
@@ -32,10 +31,6 @@ export function About() {
             self-service portals and the design systems behind them, always aiming for products
             people enjoy using.
           </p>
-
-          <div data-reveal className="w-full">
-            <HeroShader />
-          </div>
         </div>
       </div>
     </section>
