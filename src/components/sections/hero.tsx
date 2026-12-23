@@ -18,6 +18,13 @@ export function Hero() {
           .timeline({ defaults: { ease: "expo.out" } })
           .from(split.words, { yPercent: 110, duration: 1.1, stagger: 0.06 })
           .from("[data-hero-fade]", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
+          // The portrait uses the same appear as the case cards: rise 60px and fade in.
+          .fromTo(
+            "[data-hero-appear]",
+            { y: 60, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" },
+            0.2,
+          )
 
         // Highlight flicker: as soon as scrolling starts, the words flicker out one after
         // another, in reading order, and the last one goes before the headline reaches the
@@ -118,7 +125,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div data-hero-fade className="w-full">
+      <div data-hero-appear className="w-full">
         <div data-hero-portrait className="relative z-50 origin-top-left will-change-transform">
           <HeroShader />
         </div>
