@@ -26,10 +26,10 @@ export function About() {
         <h2 data-reveal className="text-3xl font-semibold tracking-tight sm:text-4xl">About</h2>
         <div className="grid gap-10">
           <p data-reveal className="text-xl leading-relaxed text-pretty">
-            I&rsquo;m a senior product designer at Clever, the Danish EV charging network. For
-            15 years I&rsquo;ve designed apps for iOS, Android, watchOS and CarPlay, e-commerce sites,
-            self-service portals and the design systems behind them, always aiming for products
-            people enjoy using.
+            I&rsquo;m a Senior Product Designer based in Copenhagen. I strive to design digital
+            products that people love and enjoy using. I have more than 15 years of experience,
+            ranging from designing apps for Android, iOS, watchOS and CarPlay to e-commerce
+            websites, self-service portals and design systems.
           </p>
         </div>
       </div>
