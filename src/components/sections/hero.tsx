@@ -23,7 +23,8 @@ export function Hero() {
           .fromTo(
             "[data-hero-appear]",
             { y: 60, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" },
+            // clearProps: a leftover transform would trap the portrait under the header while it morphs.
+            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", clearProps: "transform" },
             0.2,
           )
 
@@ -48,7 +49,7 @@ export function Hero() {
         flicker.set({}, {}, 1)
 
         // Portrait morph: as you scroll, the portrait shrinks and travels up into the small
-        // avatar next to the name in the header, rounding into a circle, then hands over to it.
+        // black dot next to the name in the header, rounding into a circle, then hands over to it.
         const portrait = document.querySelector<HTMLElement>("[data-hero-portrait]")
         const avatar = document.querySelector<HTMLElement>("[data-header-avatar]")
         if (portrait && avatar) {
@@ -96,6 +97,8 @@ export function Hero() {
               },
               0,
             )
+            // From about a third in, the photo darkens into the solid black of the dot.
+            .to(portrait.querySelector("[data-portrait-ink]"), { opacity: 1, duration: 0.55, ease: "none" }, 0.35)
             // Near the end, the name slides right to make room for the avatar.
             .to(name, { x: 0, duration: 0.2, ease: "power2.out" }, 0.76)
             .to(portrait, { autoAlpha: 0, duration: 0.04 }, 0.96)
@@ -132,6 +135,8 @@ export function Hero() {
       <div data-hero-appear className="w-full">
         <div data-hero-portrait className="relative z-50 origin-top-left will-change-transform">
           <HeroShader />
+          {/* Fades in during the scroll morph, so the photo turns into the header's black dot. */}
+          <div data-portrait-ink className="pointer-events-none absolute inset-0 rounded-2xl bg-foreground opacity-0" />
         </div>
       </div>
     </section>
