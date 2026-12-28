@@ -17,18 +17,30 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 import { MODAL_LAYOUT } from "@/content/config"
 
+/** Zoom reveal: images start this much zoomed in and settle to normal size in their frame. */
+const ZOOM_FROM = 1.25
+
+function zoomReveal(els: Element[]) {
+  gsap.to(els, { autoAlpha: 1, duration: 0.6, ease: "power2.out", stagger: 0.12 })
+  els.forEach((el, i) =>
+    gsap.to(el.querySelectorAll("[data-zoom]"), { scale: 1, duration: 1.4, ease: "power3.out", delay: i * 0.12 }),
+  )
+}
+
 export function Work() {
   const ref = useRef<HTMLElement>(null)
 
   useGSAP(
     () => {
       gsap.matchMedia().add(motion.ok, () => {
-        gsap.set("[data-work-card]", { y: 60, autoAlpha: 0 })
+        // Zoom reveal: each card fades in while its image settles from zoomed-in to normal
+        // inside its fixed rounded frame.
+        gsap.set("[data-work-card]", { autoAlpha: 0 })
+        gsap.set("[data-work-card] [data-zoom]", { scale: ZOOM_FROM })
         ScrollTrigger.batch("[data-work-card]", {
           start: "top 85%",
           once: true,
-          onEnter: (els) =>
-            gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.12 }),
+          onEnter: (els) => zoomReveal(els),
         })
         gsap.from("[data-work-heading]", {
           y: 30,
@@ -221,14 +233,22 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
   useGSAP(
     () => {
       gsap.matchMedia().add(motion.ok, () => {
-        // Appear: text blocks and images rise and fade in as they scroll into view,
-        // like the cards on the front page.
+        // Appear: text blocks rise and fade in as they scroll into view.
         gsap.set("[data-appear]", { y: 60, autoAlpha: 0 })
         ScrollTrigger.batch("[data-appear]", {
           scroller: scroller.current,
           start: "top 90%",
           once: true,
           onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.12 }),
+        })
+        // Images and videos use the zoom reveal instead.
+        gsap.set("[data-reveal-media]", { autoAlpha: 0 })
+        gsap.set("[data-reveal-media] [data-zoom]", { scale: ZOOM_FROM })
+        ScrollTrigger.batch("[data-reveal-media]", {
+          scroller: scroller.current,
+          start: "top 90%",
+          once: true,
+          onEnter: (els) => zoomReveal(els),
         })
         // The modal zooms in as it opens; measure again once it has settled.
         const t = gsap.delayedCall(0.3, () => ScrollTrigger.refresh())
@@ -257,13 +277,16 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
                 {[study.client, study.year].filter(Boolean).join(" · ")}
               </DialogDescription>
             </div>
-            <div data-appear>
+            <div data-reveal-media>
               {study.headerImage ? (
-                <img
-                  src={asset(study.slug, study.headerImage)}
-                  alt=""
-                  className="aspect-[16/10] w-full rounded-xl bg-muted object-cover"
-                />
+                <div className="overflow-hidden rounded-xl">
+                  <img
+                    data-zoom
+                    src={asset(study.slug, study.headerImage)}
+                    alt=""
+                    className="aspect-[16/10] w-full bg-muted object-cover"
+                  />
+                </div>
               ) : (
                 <Cover study={study} className="aspect-[16/10] rounded-xl" />
               )}
@@ -329,28 +352,31 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
       className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}
       style={img ? { backgroundColor: img.bg } : undefined}
     >
-      {img?.photo ? (
-        // A full-bleed photo that fills the card, cropped from the given position.
-        <img
-          src={asset(study.slug, img.src)}
-          alt=""
-          style={{ objectPosition: img.position ?? "50% 50%" }}
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
-        />
-      ) : img ? (
-        <img
-          src={asset(study.slug, img.src)}
-          alt=""
-          className="absolute inset-y-0 right-[8%] h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_25%,black_94%,transparent)] transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
-        />
-      ) : (
-        <div
-          className={cn(
-            "absolute inset-0 bg-gradient-to-br transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]",
-            study.cover,
-          )}
-        />
-      )}
+      {/* data-zoom: the layer the zoom reveal scales inside the fixed frame. */}
+      <div data-zoom className="absolute inset-0">
+        {img?.photo ? (
+          // A full-bleed photo that fills the card, cropped from the given position.
+          <img
+            src={asset(study.slug, img.src)}
+            alt=""
+            style={{ objectPosition: img.position ?? "50% 50%" }}
+            className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+          />
+        ) : img ? (
+          <img
+            src={asset(study.slug, img.src)}
+            alt=""
+            className="absolute inset-y-0 right-[8%] h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_25%,black_94%,transparent)] transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+          />
+        ) : (
+          <div
+            className={cn(
+              "absolute inset-0 bg-gradient-to-br transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]",
+              study.cover,
+            )}
+          />
+        )}
+      </div>
     </div>
   )
 }
@@ -362,6 +388,7 @@ function Clip({ src, poster, label }: { src: string; poster: string; label: stri
   const reduced = typeof window !== "undefined" && window.matchMedia(motion.reduced).matches
   return (
     <video
+      data-zoom
       src={src}
       poster={poster}
       aria-label={label}
@@ -371,7 +398,7 @@ function Clip({ src, poster, label }: { src: string; poster: string; label: stri
       autoPlay={!reduced}
       controls={reduced}
       preload="metadata"
-      className="w-full rounded-xl bg-muted"
+      className="block w-full bg-muted"
     />
   )
 }
@@ -389,21 +416,26 @@ function Gallery({
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       {images.map((img, i) => (
-        <figure key={i} data-appear className={cn("grid gap-2", img.wide !== false && "sm:col-span-2", img.wide === false && "sm:h-full")}>
+        <figure key={i} data-reveal-media className={cn("grid gap-2", img.wide !== false && "sm:col-span-2", img.wide === false && "sm:h-full")}>
           {img.src && !img.pending && img.src.endsWith(".mp4") ? (
-            <Clip
-              src={asset(study.slug, img.src)}
-              poster={asset(study.slug, img.src.replace(/\.mp4$/, "-poster.webp"))}
-              label={img.alt}
-            />
+            <div className="overflow-hidden rounded-xl">
+              <Clip
+                src={asset(study.slug, img.src)}
+                poster={asset(study.slug, img.src.replace(/\.mp4$/, "-poster.webp"))}
+                label={img.alt}
+              />
+            </div>
           ) : img.src && !img.pending ? (
-            <img
-              src={asset(study.slug, img.src)}
-              alt={img.alt}
-              loading="lazy"
-              // Half-width images in a pair fill the row height, cropping the sides, so both match.
-              className={cn("w-full rounded-xl bg-muted", img.wide === false && "sm:h-full sm:object-cover")}
-            />
+            // Half-width images in a pair fill the row height, cropping the sides, so both match.
+            <div className={cn("overflow-hidden rounded-xl", img.wide === false && "sm:h-full")}>
+              <img
+                data-zoom
+                src={asset(study.slug, img.src)}
+                alt={img.alt}
+                loading="lazy"
+                className={cn("block w-full bg-muted", img.wide === false && "sm:h-full sm:object-cover")}
+              />
+            </div>
           ) : (
             <div
               className={cn(
