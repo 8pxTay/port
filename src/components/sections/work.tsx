@@ -1,6 +1,5 @@
 import type React from "react"
 import { useMemo, useRef, useState } from "react"
-import { ArrowUpRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import {
   Dialog,
@@ -138,7 +137,6 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
               {[study.client, study.year].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <ArrowUpRightIcon className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:text-foreground" />
         </div>
       </DialogTrigger>
 
