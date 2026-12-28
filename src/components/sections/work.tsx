@@ -46,9 +46,6 @@ export function Work() {
     <section ref={ref} id="work" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
       <div data-work-heading className="mb-12 flex items-end justify-between gap-6">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Selected work</h2>
-        <p className="hidden max-w-xs text-sm text-muted-foreground sm:block">
-          A few projects I am proud of. Open one for the short story.
-        </p>
       </div>
       {/* The latest case (first) runs full width; the rest sit three across below it. */}
       <div className="grid gap-6 md:grid-cols-3">
