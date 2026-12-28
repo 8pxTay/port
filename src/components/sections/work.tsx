@@ -17,14 +17,32 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { caseStudies, type CaseImage, type CaseStudy } from "@/content/site"
 import { MODAL_LAYOUT } from "@/content/config"
 
-/** Zoom reveal: images start this much zoomed in and settle to normal size in their frame. */
-const ZOOM_FROM = 1.25
+/**
+ * Zoom reveal: each image frame starts small and centred and grows to its full size as you
+ * scroll it up the screen (scrubbed, so scrolling back shrinks it again). The image scales
+ * with its frame, so the crop never changes.
+ */
+const ZOOM_FROM = 0.4
 
-function zoomReveal(els: Element[]) {
-  gsap.to(els, { autoAlpha: 1, duration: 0.6, ease: "power2.out", stagger: 0.12 })
-  els.forEach((el, i) =>
-    gsap.to(el.querySelectorAll("[data-zoom]"), { scale: 1, duration: 1.4, ease: "power3.out", delay: i * 0.12 }),
-  )
+function zoomReveal(selector: string, scroller?: Element | null) {
+  gsap.utils.toArray<HTMLElement>(selector).forEach((frame) => {
+    gsap.fromTo(
+      frame,
+      { scale: ZOOM_FROM },
+      {
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          // Measure on the parent, which the scaling doesn't move.
+          trigger: frame.parentElement ?? frame,
+          scroller: scroller ?? undefined,
+          start: "top bottom",
+          end: "top 25%",
+          scrub: 0.3,
+        },
+      },
+    )
+  })
 }
 
 export function Work() {
@@ -33,15 +51,7 @@ export function Work() {
   useGSAP(
     () => {
       gsap.matchMedia().add(motion.ok, () => {
-        // Zoom reveal: each card fades in while its image settles from zoomed-in to normal
-        // inside its fixed rounded frame.
-        gsap.set("[data-work-card]", { autoAlpha: 0 })
-        gsap.set("[data-work-card] [data-zoom]", { scale: ZOOM_FROM })
-        ScrollTrigger.batch("[data-work-card]", {
-          start: "top 85%",
-          once: true,
-          onEnter: (els) => zoomReveal(els),
-        })
+        zoomReveal("[data-work-card] [data-zoom-frame]")
         gsap.from("[data-work-heading]", {
           y: 30,
           autoAlpha: 0,
@@ -242,14 +252,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
           onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.12 }),
         })
         // Images and videos use the zoom reveal instead.
-        gsap.set("[data-reveal-media]", { autoAlpha: 0 })
-        gsap.set("[data-reveal-media] [data-zoom]", { scale: ZOOM_FROM })
-        ScrollTrigger.batch("[data-reveal-media]", {
-          scroller: scroller.current,
-          start: "top 90%",
-          once: true,
-          onEnter: (els) => zoomReveal(els),
-        })
+        zoomReveal("[data-reveal-media] [data-zoom-frame]", scroller.current)
         // The modal zooms in as it opens; measure again once it has settled.
         const t = gsap.delayedCall(0.3, () => ScrollTrigger.refresh())
         return () => t.kill()
@@ -279,9 +282,8 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
             </div>
             <div data-reveal-media>
               {study.headerImage ? (
-                <div className="overflow-hidden rounded-xl">
+                <div data-zoom-frame className="overflow-hidden rounded-xl">
                   <img
-                    data-zoom
                     src={asset(study.slug, study.headerImage)}
                     alt=""
                     className="aspect-[16/10] w-full bg-muted object-cover"
@@ -349,11 +351,11 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
   const img = study.coverImage
   return (
     <div
+      data-zoom-frame
       className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}
       style={img ? { backgroundColor: img.bg } : undefined}
     >
-      {/* data-zoom: the layer the zoom reveal scales inside the fixed frame. */}
-      <div data-zoom className="absolute inset-0">
+      <div className="absolute inset-0">
         {img?.photo ? (
           // A full-bleed photo that fills the card, cropped from the given position.
           <img
@@ -388,7 +390,6 @@ function Clip({ src, poster, label }: { src: string; poster: string; label: stri
   const reduced = typeof window !== "undefined" && window.matchMedia(motion.reduced).matches
   return (
     <video
-      data-zoom
       src={src}
       poster={poster}
       aria-label={label}
@@ -418,7 +419,7 @@ function Gallery({
       {images.map((img, i) => (
         <figure key={i} data-reveal-media className={cn("grid gap-2", img.wide !== false && "sm:col-span-2", img.wide === false && "sm:h-full")}>
           {img.src && !img.pending && img.src.endsWith(".mp4") ? (
-            <div className="overflow-hidden rounded-xl">
+            <div data-zoom-frame className="overflow-hidden rounded-xl">
               <Clip
                 src={asset(study.slug, img.src)}
                 poster={asset(study.slug, img.src.replace(/\.mp4$/, "-poster.webp"))}
@@ -427,9 +428,8 @@ function Gallery({
             </div>
           ) : img.src && !img.pending ? (
             // Half-width images in a pair fill the row height, cropping the sides, so both match.
-            <div className={cn("overflow-hidden rounded-xl", img.wide === false && "sm:h-full")}>
+            <div data-zoom-frame className={cn("overflow-hidden rounded-xl", img.wide === false && "sm:h-full")}>
               <img
-                data-zoom
                 src={asset(study.slug, img.src)}
                 alt={img.alt}
                 loading="lazy"
