@@ -23,7 +23,8 @@ export function Hero() {
           .fromTo(
             "[data-hero-appear]",
             { y: 60, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" },
+            // clearProps: a leftover transform would trap the portrait under the header while it morphs.
+            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", clearProps: "transform" },
             0.2,
           )
 
