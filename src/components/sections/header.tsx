@@ -78,7 +78,7 @@ export function Header() {
 }
 
 /**
- * The name scrambles into place on load and again on hover (GSAP ScrambleText).
+ * The name scrambles on hover (GSAP ScrambleText).
  * An invisible copy keeps the link's width fixed, so nothing shifts while letters change.
  */
 function ScrambleName() {
@@ -93,7 +93,6 @@ function ScrambleName() {
       scrambleText: { text: site.name, chars: "upperAndLowerCase", speed: 0.6, revealDelay: 0.2 },
     })
   }
-  useGSAP(() => play(), { scope: ref })
   return (
     <a ref={ref} data-header-name href="#top" onPointerEnter={play} className="relative text-sm font-semibold tracking-tight">
       <span aria-hidden className="invisible">{site.name}</span>
