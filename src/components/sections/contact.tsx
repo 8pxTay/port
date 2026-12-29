@@ -105,7 +105,7 @@ function EmailCopy() {
           setPoint({ x: r.right, y: r.top + r.height / 2 })
         }}
         aria-label={`Copy ${site.email} to clipboard`}
-        className="mt-6 block cursor-copy rounded-md text-left text-lg text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="mt-6 block cursor-pointer rounded-md text-left text-lg text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {site.email}
       </HoverCardTrigger>
