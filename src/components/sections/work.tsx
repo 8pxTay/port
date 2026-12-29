@@ -46,10 +46,10 @@ export function Work() {
       <div data-work-heading className="mb-12 flex items-end justify-between gap-6">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Selected work</h2>
       </div>
-      {/* The latest case (first) runs full width; the rest sit three across below it. */}
-      <div className="grid gap-6 md:grid-cols-3">
-        {caseStudies.map((study, i) => (
-          <CaseStudyCard key={study.slug} study={study} wide={i === 0} />
+      {/* Every case runs full width, stacked. */}
+      <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+        {caseStudies.map((study) => (
+          <CaseStudyCard key={study.slug} study={study} wide />
         ))}
       </div>
     </section>
