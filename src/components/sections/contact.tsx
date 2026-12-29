@@ -51,7 +51,7 @@ export function Contact() {
         </div>
       </div>
       <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs text-muted-foreground">
-        <span>© 2026</span>
+        <span>© 2027</span>
         <span>{site.name}</span>
       </footer>
     </section>
