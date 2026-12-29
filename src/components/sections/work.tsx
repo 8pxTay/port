@@ -1,5 +1,5 @@
 import type React from "react"
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import {
   Dialog,
@@ -60,6 +60,8 @@ export function Work() {
  * Case cover with a hover card (shadcn HoverCard on Base UI) showing the client name.
  * The card follows the cursor across the image, sitting just below and to the right of it.
  */
+const COVER_CARD_OPEN = "cover-card-open"
+
 function CoverHoverCard({ study, className }: { study: CaseStudy; className?: string }) {
   // The card is anchored to a point at the cursor; a new anchor on each move repositions it.
   const [point, setPoint] = useState({ x: 0, y: 0 })
@@ -68,8 +70,27 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
     () => ({ getBoundingClientRect: () => new DOMRect(point.x, point.y, 0, 0) }),
     [point],
   )
+  // Only one label at a time: opening one closes the others, and scrolling closes it
+  // (the cases move under a still pointer). Moving the pointer brings it back.
+  const [open, setOpen] = useState(false)
+  const show = (next: boolean) => {
+    setOpen(next)
+    if (next) window.dispatchEvent(new CustomEvent(COVER_CARD_OPEN, { detail: study.slug }))
+  }
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== study.slug) setOpen(false)
+    }
+    const onScroll = () => setOpen(false)
+    window.addEventListener(COVER_CARD_OPEN, onOther)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener(COVER_CARD_OPEN, onOther)
+      window.removeEventListener("scroll", onScroll)
+    }
+  }, [study.slug])
   return (
-    <HoverCard>
+    <HoverCard open={open} onOpenChange={show}>
       <HoverCardTrigger
         delay={150}
         closeDelay={0}
@@ -78,6 +99,7 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
           const { clientX: x, clientY: y } = e
           cancelAnimationFrame(frame.current)
           frame.current = requestAnimationFrame(() => setPoint({ x, y }))
+          if (!open) show(true)
         }}
         onPointerEnter={(e) => setPoint({ x: e.clientX, y: e.clientY })}
       >
