@@ -92,7 +92,7 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
   return (
     <HoverCard open={open} onOpenChange={show}>
       <HoverCardTrigger
-        delay={150}
+        delay={0}
         closeDelay={0}
         render={<div className="relative block" />}
         onPointerMove={(e) => {
