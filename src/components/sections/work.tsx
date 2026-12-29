@@ -97,20 +97,11 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
   )
 }
 
-/**
- * Shared-image morph: the cover that was clicked, so the case view can fly a copy of it
- * from the card into the modal's header image.
- */
-let morphFrom: HTMLElement | null = null
-
 function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
   return (
     <Dialog>
       <DialogTrigger
         data-work-card
-        onClick={(e) => {
-          morphFrom = e.currentTarget.querySelector<HTMLElement>("[data-cover]")
-        }}
         className={cn(
           "group/tile flex cursor-pointer flex-col gap-4 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
           wide && "md:col-span-3",
@@ -239,55 +230,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
         })
         // The modal zooms in as it opens; measure again once it has settled.
         const t = gsap.delayedCall(0.3, () => ScrollTrigger.refresh())
-
-        // Shared-image morph: a copy of the clicked card's cover flies from the card into the
-        // header image, so it reads as the same image following you into the case.
-        const from = morphFrom
-        morphFrom = null
-        const target = scroller.current?.querySelector<HTMLElement>("[data-case-header]")
-        let clone: HTMLElement | null = null
-        if (from && target) {
-          const start = from.getBoundingClientRect()
-          clone = from.cloneNode(true) as HTMLElement
-          Object.assign(clone.style, {
-            position: "fixed",
-            left: `${start.left}px`,
-            top: `${start.top}px`,
-            width: `${start.width}px`,
-            height: `${start.height}px`,
-            margin: "0",
-            zIndex: "60",
-            pointerEvents: "none",
-            transformOrigin: "0 0",
-          })
-          document.body.appendChild(clone)
-          // The header image waits, fully placed, while the copy travels to it.
-          gsap.set(target, { y: 0, autoAlpha: 0 })
-          gsap.delayedCall(0.12, () => {
-            if (!clone) return
-            // Measured once the modal's own short zoom-in has finished.
-            const end = target.getBoundingClientRect()
-            gsap.to(clone, {
-              x: end.left - start.left,
-              y: end.top - start.top,
-              scaleX: end.width / start.width,
-              scaleY: end.height / start.height,
-              borderRadius: 12 / (end.width / start.width),
-              duration: 0.7,
-              ease: "power3.inOut",
-              onComplete: () => {
-                gsap.set(target, { autoAlpha: 1 })
-                clone?.remove()
-                clone = null
-              },
-            })
-          })
-        }
-
-        return () => {
-          t.kill()
-          clone?.remove()
-        }
+        return () => t.kill()
       })
     },
     { scope: scroller },
@@ -312,7 +255,7 @@ function FullscreenBody({ study }: { study: CaseStudy }) {
                 {[study.client, study.year].filter(Boolean).join(" · ")}
               </DialogDescription>
             </div>
-            <div data-case-header>
+            <div data-appear>
               {study.headerImage ? (
                 <img
                   src={asset(study.slug, study.headerImage)}
@@ -381,7 +324,6 @@ function Cover({ study, className }: { study: CaseStudy; className?: string }) {
   const img = study.coverImage
   return (
     <div
-      data-cover
       className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}
       style={img ? { backgroundColor: img.bg } : undefined}
     >
