@@ -8,7 +8,7 @@ export const site = {
   location: "Denmark", // GUESS
   availability: "Senior product designer at Clever",
   intro:
-    "15 years of designing apps for iOS, Android, watchOS and CarPlay, plus e-commerce sites, self-service portals and design systems.",
+    "15 years of designing apps for iOS, Android, watchOS and CarPlay, plus websites, e-commerce, self-service portals and design systems.",
   email: "tay@hjordie.dk",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/tay-hj%C3%B8rdie-45552743" },
