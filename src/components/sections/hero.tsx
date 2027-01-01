@@ -116,7 +116,7 @@ export function Hero() {
           {site.headline}
         </h1>
 
-        <p data-hero-fade className="mt-8 max-w-xl text-lg text-muted-foreground text-pretty">
+        <p data-hero-fade className="mt-8 max-w-xl text-lg text-foreground text-pretty">
           {site.intro}
         </p>
 
