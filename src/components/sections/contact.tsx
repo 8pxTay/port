@@ -25,7 +25,6 @@ export function Contact() {
   return (
     <section ref={ref} id="contact" className="scroll-mt-16 border-t bg-background text-foreground">
       <div className="mx-auto max-w-6xl px-6 py-28">
-        <p className="mb-6 text-sm text-muted-foreground">Want to talk design?</p>
         <div className="overflow-hidden">
           <a
             data-contact-line
