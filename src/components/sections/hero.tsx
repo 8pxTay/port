@@ -120,7 +120,7 @@ export function Hero() {
           {site.intro}
         </p>
 
-        <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-3">
+        <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
           <Button size="lg" render={<a href="#work" />} nativeButton={false}>
             See selected work <ArrowDownIcon data-icon="inline-end" />
           </Button>
