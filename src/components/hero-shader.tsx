@@ -66,7 +66,7 @@ export function HeroShader({ className }: { className?: string }) {
         frame={31210344.167801153}
         colors={["#7300FF", "#EBA8FF", "#00BFFF", "#4761BC"]}
         colorBack="#00000000"
-        className="absolute inset-0 size-full overflow-hidden rounded-2xl opacity-70 mix-blend-screen"
+        className="absolute inset-0 size-full overflow-hidden rounded-2xl opacity-50 mix-blend-screen"
       />
     </div>
   )
