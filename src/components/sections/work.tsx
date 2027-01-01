@@ -60,6 +60,9 @@ export function Work() {
  * Case cover with a hover card (shadcn HoverCard on Base UI) showing the client name.
  * The card follows the cursor across the image, sitting just below and to the right of it.
  */
+/** The company name for a case: "Clever", "Telenor" and so on. */
+const caseName = (study: CaseStudy) => study.shortName ?? study.client.split(" · ")[0]
+
 const COVER_CARD_OPEN = "cover-card-open"
 
 function CoverHoverCard({ study, className }: { study: CaseStudy; className?: string }) {
@@ -113,7 +116,7 @@ function CoverHoverCard({ study, className }: { study: CaseStudy; className?: st
         sideOffset={14}
         className="pointer-events-none w-auto bg-background/50 px-3 py-1.5 font-medium shadow-sm ring-white/40 backdrop-blur-lg backdrop-saturate-150"
       >
-        {study.shortName ?? study.client.split(" · ")[0]}
+        {caseName(study)}
       </HoverCardContent>
     </HoverCard>
   )
@@ -132,10 +135,7 @@ function CaseStudyCard({ study, wide }: { study: CaseStudy; wide?: boolean }) {
         <CoverHoverCard study={study} className={cn("aspect-[4/3]", wide && "md:aspect-[16/10]")} />
         <div className="flex items-start justify-between gap-4 px-1">
           <div>
-            <h3 className="text-lg font-medium leading-snug tracking-tight">{study.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {[study.client, study.year].filter(Boolean).join(" · ")}
-            </p>
+            <h3 className="text-lg font-medium leading-snug tracking-tight">{caseName(study)}</h3>
           </div>
         </div>
       </DialogTrigger>
